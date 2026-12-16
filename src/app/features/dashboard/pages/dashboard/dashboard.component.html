@@ -1,93 +1,200 @@
-<ion-content class="ion-padding">
-  @if (loading()) {
-    <p>Cargando resumen financiero...</p>
-  }
-
-  @if (!loading() && noHousehold()) {
-    <h2>Finanzas Hogar</h2>
-    <p>No tienes un hogar configurado.</p>
-  }
-
-  @if (!loading() && error()) {
-    <p>{{ error() }}</p>
-  }
-
-  @if (!loading() && summary()) {
-    <h1>{{ summary()?.household?.name }}</h1>
-
-    <p>
-      Periodo:
-      {{ summary()?.period?.month }}/{{ summary()?.period?.year }}
-    </p>
-
-    <h2>Resumen mensual</h2>
-
-    <div>
-      <h3>Ingresos</h3>
-      <p>{{ formatCurrency(summary()?.income?.total ?? 0) }}</p>
-    </div>
-
-    <div>
-      <h3>Gastos</h3>
-      <p>{{ formatCurrency(summary()?.expenses?.total ?? 0) }}</p>
-    </div>
-
-    <div>
-      <h3>Saldo disponible</h3>
-      <p>{{ formatCurrency(summary()?.balance?.total ?? 0) }}</p>
-    </div>
-
-    <div>
-      <h3>Porcentaje utilizado</h3>
-      <p>{{ summary()?.usagePercentage ?? 0 }}%</p>
-    </div>
-
-    <h3>Detalle de ingresos</h3>
-
-    <p>
-      Ingreso base:
-      {{ formatCurrency(summary()?.income?.base ?? 0) }}
-    </p>
-
-    <p>
-      Ingresos adicionales:
-      {{ formatCurrency(summary()?.income?.extra ?? 0) }}
-    </p>
-
-    <h2>Resumen por persona</h2>
-
-    @for (member of summary()?.members ?? []; track member.id) {
-      <div>
-        <h3>{{ member.displayName }}</h3>
-
-        <p>
-          Ingresos:
-          {{ formatCurrency(member.income.total) }}
-        </p>
-
-        <p>
-          Gastos:
-          {{ formatCurrency(member.expenses.total) }}
-        </p>
-
-        <p>
-          Saldo:
-          {{ formatCurrency(member.balance.total) }}
-        </p>
+<ion-content>
+  <div class="dashboard">
+    @if (loading()) {
+      <div class="state-container">
+        <div class="loader"></div>
+        <h2>Cargando tus finanzas</h2>
+        <p>Estamos preparando el resumen del mes.</p>
       </div>
     }
 
-    <h2>Categorías principales</h2>
-
-    @if ((summary()?.topCategories?.length ?? 0) === 0) {
-      <p>No hay gastos categorizados para este mes.</p>
-    }
-
-    @for (category of summary()?.topCategories ?? []; track category.id) {
-      <div>
-        <h3>{{ category.name }}</h3>
-        <p>{{ formatCurrency(category.total) }}</p>
+    @if (!loading() && noHousehold()) {
+      <div class="state-container">
+        <div class="state-icon">🏠</div>
+        <h2>Sin hogar configurado</h2>
+        <p>Necesitas un hogar para comenzar a administrar tus finanzas.</p>
       </div>
     }
-  }
+
+    @if (!loading() && error()) {
+      <div class="state-container">
+        <div class="state-icon">⚠️</div>
+        <h2>No pudimos cargar tus finanzas</h2>
+        <p>{{ error() }}</p>
+        <button class="retry-button" type="button" (click)="loadDashboard()">
+          Reintentar
+        </button>
+      </div>
+    }
+
+    @if (!loading() && summary()) {
+      <header class="dashboard-header">
+        <div>
+          <p class="eyebrow">Finanzas del hogar</p>
+          <h1>{{ summary()?.household?.name }}</h1>
+          <p class="period">{{ getPeriodLabel() }}</p>
+        </div>
+
+        <div class="profile-badge">
+          RH
+        </div>
+      </header>
+
+      <section class="balance-card">
+        <div class="balance-heading">
+          <span>Saldo disponible</span>
+          <span class="balance-status">
+            {{ formatPercentage(summary()?.usagePercentage ?? 0) }}% usado
+          </span>
+        </div>
+
+        <strong class="balance-value">
+          {{ formatCurrency(summary()?.balance?.total ?? 0) }}
+        </strong>
+
+        <div class="progress-track">
+          <div
+            class="progress-value"
+            [style.width.%]="getUsageProgress()"
+          ></div>
+        </div>
+
+        <div class="balance-footer">
+          <span>
+            Gastado
+            <strong>{{ formatCurrency(summary()?.expenses?.total ?? 0) }}</strong>
+          </span>
+
+          <span>
+            Ingresos
+            <strong>{{ formatCurrency(summary()?.income?.total ?? 0) }}</strong>
+          </span>
+        </div>
+      </section>
+
+      <section class="summary-grid">
+        <article class="summary-card income-card">
+          <div class="summary-icon">↑</div>
+
+          <div>
+            <span>Ingresos</span>
+            <strong>
+              {{ formatCurrency(summary()?.income?.total ?? 0) }}
+            </strong>
+          </div>
+        </article>
+
+        <article class="summary-card expense-card">
+          <div class="summary-icon">↓</div>
+
+          <div>
+            <span>Gastos</span>
+            <strong>
+              {{ formatCurrency(summary()?.expenses?.total ?? 0) }}
+            </strong>
+          </div>
+        </article>
+      </section>
+
+      <section class="section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Ingresos</p>
+            <h2>Detalle del mes</h2>
+          </div>
+        </div>
+
+        <div class="income-detail">
+          <div>
+            <span>Ingreso base</span>
+            <strong>{{ formatCurrency(summary()?.income?.base ?? 0) }}</strong>
+          </div>
+
+          <div>
+            <span>Ingresos adicionales</span>
+            <strong>{{ formatCurrency(summary()?.income?.extra ?? 0) }}</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Personas</p>
+            <h2>Resumen individual</h2>
+          </div>
+        </div>
+
+        <div class="members-list">
+          @for (member of summary()?.members ?? []; track member.id) {
+            <article class="member-card">
+              <div class="member-header">
+                <div class="member-avatar">
+                  {{ member.displayName.charAt(0).toUpperCase() }}
+                </div>
+
+                <div class="member-name">
+                  <strong>{{ member.displayName }}</strong>
+                  <span>Balance mensual</span>
+                </div>
+
+                <strong
+                  class="member-balance"
+                  [class.negative]="member.balance.total < 0"
+                >
+                  {{ formatCurrency(member.balance.total) }}
+                </strong>
+              </div>
+
+              <div class="member-stats">
+                <div>
+                  <span>Ingresos</span>
+                  <strong>{{ formatCurrency(member.income.total) }}</strong>
+                </div>
+
+                <div>
+                  <span>Gastos</span>
+                  <strong>{{ formatCurrency(member.expenses.total) }}</strong>
+                </div>
+              </div>
+            </article>
+          }
+        </div>
+      </section>
+
+      <section class="section categories-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Gastos</p>
+            <h2>Categorías principales</h2>
+          </div>
+        </div>
+
+        @if ((summary()?.topCategories?.length ?? 0) === 0) {
+          <div class="empty-card">
+            <span>📊</span>
+            <p>No hay gastos categorizados para este mes.</p>
+          </div>
+        }
+
+        <div class="categories-list">
+          @for (category of summary()?.topCategories ?? []; track category.id) {
+            <article class="category-row">
+              <div class="category-header">
+                <strong>{{ category.name }}</strong>
+                <span>{{ formatCurrency(category.total) }}</span>
+              </div>
+
+              <div class="category-track">
+                <div
+                  class="category-progress"
+                  [style.width.%]="getCategoryPercentage(category.total)"
+                ></div>
+              </div>
+            </article>
+          }
+        </div>
+      </section>
+    }
+  </div>
 </ion-content>
