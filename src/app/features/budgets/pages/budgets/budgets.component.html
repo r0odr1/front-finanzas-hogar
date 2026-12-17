@@ -1,161 +1,236 @@
-<ion-content class="ion-padding">
+<ion-content>
+  <div class="budgets-page">
+    <header class="page-header">
+      <button class="back-button" type="button" (click)="goBack()">
+        ←
+      </button>
 
-  <h1>Presupuestos</h1>
-
-  @if (error()) {
-    <p>{{ error() }}</p>
-  }
-
-  @if (success()) {
-    <p>{{ success() }}</p>
-  }
-
-  @if (catalogs()) {
-
-    <ion-item>
-      <ion-label position="stacked">Mes</ion-label>
-
-      <ion-select
-        [(ngModel)]="selectedMonth"
-        [disabled]="!!editingBudgetId"
-        (ionChange)="loadBudgets()">
-        @for (month of months; track month.value) {
-          <ion-select-option [value]="month.value">
-            {{ month.name }}
-          </ion-select-option>
-        }
-      </ion-select>
-    </ion-item>
-
-    <ion-item>
-      <ion-label position="stacked">Alcance</ion-label>
-
-      <ion-select [(ngModel)]="scope">
-        <ion-select-option value="HOUSEHOLD">
-          Hogar
-        </ion-select-option>
-
-        <ion-select-option value="MEMBER">
-          Persona
-        </ion-select-option>
-      </ion-select>
-    </ion-item>
-
-    @if (scope === 'MEMBER') {
-      <ion-item>
-        <ion-label position="stacked">Persona</ion-label>
-
-        <ion-select [(ngModel)]="memberId">
-          @for (member of catalogs()!.members; track member.id) {
-            <ion-select-option [value]="member.id">
-              {{ member.displayName }}
-            </ion-select-option>
-          }
-        </ion-select>
-      </ion-item>
-    }
-
-    <ion-item>
-      <ion-label position="stacked">Categoría</ion-label>
-
-      <ion-select [(ngModel)]="categoryId">
-        @for (category of catalogs()!.categories; track category.id) {
-          <ion-select-option [value]="category.id">
-            {{ category.name }}
-          </ion-select-option>
-        }
-      </ion-select>
-    </ion-item>
-
-    <ion-item>
-      <ion-label position="stacked">Valor</ion-label>
-
-      <ion-input
-        type="number"
-        inputmode="numeric"
-        [(ngModel)]="amount">
-      </ion-input>
-    </ion-item>
-
-    <ion-button
-      expand="block"
-      class="ion-margin-top"
-      [disabled]="saving()"
-      (click)="save()">
-      {{
-        saving()
-          ? 'Guardando...'
-          : editingBudgetId
-            ? 'Guardar cambios'
-            : 'Crear presupuesto'
-      }}
-    </ion-button>
-
-    @if (editingBudgetId) {
-      <ion-button
-        expand="block"
-        fill="outline"
-        (click)="cancelEdit()">
-        Cancelar edición
-      </ion-button>
-    }
-
-  }
-
-  @if (loading()) {
-    <p>Cargando presupuestos...</p>
-  }
-
-  @if (!loading()) {
-
-    <h2>
-      Total presupuestado:
-      {{ formatCurrency(total()) }}
-    </h2>
-
-    @if (budgets().length === 0) {
-      <p>No hay presupuestos registrados para este mes.</p>
-    }
-
-    @for (budget of budgets(); track budget.id) {
       <div>
-
-        <h3>{{ budget.category.name }}</h3>
-
-        <p>
-          Alcance:
-          {{ budget.scope === 'HOUSEHOLD' ? 'Hogar' : 'Persona' }}
+        <p class="eyebrow">Configuración</p>
+        <h1>Presupuestos</h1>
+        <p class="page-description">
+          Controla cuánto deseas gastar por categoría.
         </p>
+      </div>
+    </header>
 
-        @if (budget.member) {
-          <p>
-            Persona:
-            {{ budget.member.displayName }}
-          </p>
-        }
-
-        <p>
-          Valor:
-          {{ formatCurrency(budget.amount) }}
-        </p>
-
-        <button
-          type="button"
-          (click)="edit(budget)">
-          Editar
-        </button>
-
-        <button
-          type="button"
-          (click)="confirmDelete(budget)">
-          Eliminar
-        </button>
-
-        <hr />
-
+    @if (loading() && !catalogs()) {
+      <div class="state-container">
+        <div class="loader"></div>
+        <h2>Cargando presupuestos</h2>
       </div>
     }
 
-  }
+    @if (catalogs()) {
+      <section class="form-card">
+        <div class="section-heading">
+          <p class="eyebrow">
+            {{ editingBudgetId ? 'Edición' : 'Nuevo' }}
+          </p>
 
+          <h2>
+            {{ editingBudgetId ? 'Editar presupuesto' : 'Crear presupuesto' }}
+          </h2>
+        </div>
+
+        <div class="fields-grid">
+          <ion-item lines="none">
+            <ion-label position="stacked">Mes</ion-label>
+
+            <ion-select
+              [(ngModel)]="selectedMonth"
+              [disabled]="!!editingBudgetId"
+              (ionChange)="loadBudgets()"
+            >
+              @for (month of months; track month.value) {
+                <ion-select-option [value]="month.value">
+                  {{ month.name }}
+                </ion-select-option>
+              }
+            </ion-select>
+          </ion-item>
+
+          <ion-item lines="none">
+            <ion-label position="stacked">Alcance</ion-label>
+
+            <ion-select [(ngModel)]="scope">
+              <ion-select-option value="HOUSEHOLD">
+                Hogar
+              </ion-select-option>
+
+              <ion-select-option value="MEMBER">
+                Persona
+              </ion-select-option>
+            </ion-select>
+          </ion-item>
+
+          @if (scope === 'MEMBER') {
+            <ion-item lines="none" class="full-field">
+              <ion-label position="stacked">Persona</ion-label>
+
+              <ion-select [(ngModel)]="memberId">
+                @for (member of catalogs()!.members; track member.id) {
+                  <ion-select-option [value]="member.id">
+                    {{ member.displayName }}
+                  </ion-select-option>
+                }
+              </ion-select>
+            </ion-item>
+          }
+
+          <ion-item lines="none" class="full-field">
+            <ion-label position="stacked">Categoría</ion-label>
+
+            <ion-select [(ngModel)]="categoryId">
+              @for (category of catalogs()!.categories; track category.id) {
+                <ion-select-option [value]="category.id">
+                  {{ category.name }}
+                </ion-select-option>
+              }
+            </ion-select>
+          </ion-item>
+
+          <ion-item lines="none" class="full-field">
+            <ion-label position="stacked">Valor</ion-label>
+
+            <div class="amount-input">
+              <span>$</span>
+
+              <ion-input
+                type="number"
+                inputmode="numeric"
+                placeholder="0"
+                [(ngModel)]="amount"
+              >
+              </ion-input>
+            </div>
+          </ion-item>
+        </div>
+
+        @if (error()) {
+          <div class="message error-message">
+            <span>⚠️</span>
+            <p>{{ error() }}</p>
+          </div>
+        }
+
+        @if (success()) {
+          <div class="message success-message">
+            <span>✓</span>
+            <p>{{ success() }}</p>
+          </div>
+        }
+
+        <div
+          class="form-actions"
+          [class.editing]="!!editingBudgetId"
+        >
+          @if (editingBudgetId) {
+            <button
+              class="secondary-button"
+              type="button"
+              (click)="cancelEdit()"
+            >
+              Cancelar
+            </button>
+          }
+
+          <button
+            class="primary-button"
+            type="button"
+            [disabled]="saving()"
+            (click)="save()"
+          >
+            {{
+              saving()
+                ? 'Guardando...'
+                : editingBudgetId
+                  ? 'Guardar cambios'
+                  : 'Crear presupuesto'
+            }}
+          </button>
+        </div>
+      </section>
+
+      <section class="summary-card">
+        <div>
+          <p class="eyebrow">Resumen</p>
+          <h2>{{ getSelectedMonthName() }} {{ currentYear }}</h2>
+        </div>
+
+        <div class="summary-total">
+          <span>Total presupuestado</span>
+          <strong>{{ formatCurrency(total()) }}</strong>
+        </div>
+      </section>
+
+      <div class="list-heading">
+        <div>
+          <p class="eyebrow">Distribución</p>
+          <h2>Presupuestos del mes</h2>
+        </div>
+
+        <span>{{ budgets().length }}</span>
+      </div>
+
+      @if (!loading() && budgets().length === 0) {
+        <div class="empty-card">
+          <div class="state-icon">💰</div>
+          <h3>Sin presupuestos</h3>
+          <p>No hay presupuestos registrados para este mes.</p>
+        </div>
+      }
+
+      <section class="budgets-list">
+        @for (budget of budgets(); track budget.id) {
+          <article class="budget-card">
+            <div class="budget-icon">
+              $
+            </div>
+
+            <div class="budget-content">
+              <div class="budget-main">
+                <div>
+                  <strong>{{ budget.category.name }}</strong>
+
+                  <div class="budget-meta">
+                    <span>
+                      {{ budget.scope === 'HOUSEHOLD' ? 'Hogar' : 'Persona' }}
+                    </span>
+
+                    @if (budget.member) {
+                      <span>•</span>
+                      <span>{{ budget.member.displayName }}</span>
+                    }
+                  </div>
+                </div>
+
+                <strong class="budget-amount">
+                  {{ formatCurrency(budget.amount) }}
+                </strong>
+              </div>
+
+              <div class="budget-actions">
+                <button
+                  class="edit-button"
+                  type="button"
+                  (click)="edit(budget)"
+                >
+                  Editar
+                </button>
+
+                <button
+                  class="delete-button"
+                  type="button"
+                  (click)="confirmDelete(budget)"
+                >
+                  Eliminar
+                </button>
+              </div>
+            </div>
+          </article>
+        }
+      </section>
+    }
+  </div>
 </ion-content>

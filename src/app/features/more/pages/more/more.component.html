@@ -1,28 +1,91 @@
-<ion-content class="ion-padding">
-  <h1>Más</h1>
+<ion-content>
+  <div class="more-page">
+    <header class="page-header">
+      <p class="eyebrow">Configuración</p>
+      <h1>Más</h1>
+      <p class="page-description">
+        Administra la configuración financiera de tu hogar.
+      </p>
+    </header>
 
-  <ion-button
-    expand="block"
-    (click)="goToMonthlyIncomes()">
-    Ingresos mensuales
-  </ion-button>
+    <section class="settings-section">
+      <div class="section-heading">
+        <p class="eyebrow">Finanzas</p>
+        <h2>Administración</h2>
+      </div>
 
-  <ion-button
-    expand="block"
-    (click)="goToCategories()">
-    Categorías
-  </ion-button>
+      <div class="settings-list">
+        <button
+          class="settings-item"
+          type="button"
+          (click)="goToMonthlyIncomes()"
+        >
+          <span class="settings-icon income-icon">
+            ↑
+          </span>
 
-  <ion-button
-    expand="block"
-    (click)="goToBudgets()">
-    Presupuestos
-  </ion-button>
+          <span class="settings-content">
+            <strong>Ingresos mensuales</strong>
+            <small>Configura los ingresos base del hogar</small>
+          </span>
 
-  <ion-button
-    expand="block"
-    color="danger"
-    (click)="logout()">
-    Cerrar sesión
-  </ion-button>
+          <span class="settings-arrow">›</span>
+        </button>
+
+        <button
+          class="settings-item"
+          type="button"
+          (click)="goToCategories()"
+        >
+          <span class="settings-icon category-icon">
+            #
+          </span>
+
+          <span class="settings-content">
+            <strong>Categorías</strong>
+            <small>Organiza tus gastos e ingresos</small>
+          </span>
+
+          <span class="settings-arrow">›</span>
+        </button>
+
+        <button
+          class="settings-item"
+          type="button"
+          (click)="goToBudgets()"
+        >
+          <span class="settings-icon budget-icon">
+            $
+          </span>
+
+          <span class="settings-content">
+            <strong>Presupuestos</strong>
+            <small>Define límites para controlar tus gastos</small>
+          </span>
+
+          <span class="settings-arrow">›</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="session-section">
+      <div class="section-heading">
+        <p class="eyebrow">Cuenta</p>
+        <h2>Sesión</h2>
+      </div>
+
+      <button
+        class="logout-button"
+        type="button"
+        (click)="logout()"
+      >
+        <span class="logout-icon">↪</span>
+
+        <span>
+          <strong>Cerrar sesión</strong>
+          <small>Salir de tu cuenta</small>
+        </span>
+      </button>
+    </section>
+  </div>
 </ion-content>

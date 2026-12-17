@@ -1,0 +1,183 @@
+:host {
+  display: block;
+}
+
+ion-content {
+  --background: #f5f7fb;
+}
+
+.more-page {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px 18px 110px;
+}
+
+.page-header {
+  margin-bottom: 28px;
+
+  h1 {
+    margin: 3px 0 4px;
+    color: #182033;
+    font-size: 27px;
+    font-weight: 750;
+    letter-spacing: -0.7px;
+  }
+}
+
+.eyebrow {
+  margin: 0;
+  color: #7d8799;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.page-description {
+  margin: 0;
+  color: #8a94a6;
+  font-size: 13px;
+}
+
+.settings-section,
+.session-section {
+  margin-bottom: 26px;
+}
+
+.section-heading {
+  margin-bottom: 12px;
+
+  h2 {
+    margin: 3px 0 0;
+    color: #20283a;
+    font-size: 18px;
+  }
+}
+
+.settings-list {
+  overflow: hidden;
+  border: 1px solid #e7eaf0;
+  border-radius: 20px;
+  background: #ffffff;
+}
+
+.settings-item {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: 0;
+  border-bottom: 1px solid #f0f2f5;
+  background: #ffffff;
+  text-align: left;
+  cursor: pointer;
+
+  &:last-child {
+    border-bottom: 0;
+  }
+
+  &:active {
+    background: #f8f9fb;
+  }
+}
+
+.settings-icon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  place-items: center;
+  border-radius: 13px;
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.income-icon {
+  background: #e9f9f2;
+  color: #16875d;
+}
+
+.category-icon {
+  background: #edf2ff;
+  color: #526ee8;
+}
+
+.budget-icon {
+  background: #fff5e8;
+  color: #c7832d;
+}
+
+.settings-content {
+  min-width: 0;
+  flex: 1;
+
+  strong,
+  small {
+    display: block;
+  }
+
+  strong {
+    color: #20283a;
+    font-size: 14px;
+  }
+
+  small {
+    margin-top: 3px;
+    color: #929bad;
+    font-size: 11px;
+  }
+}
+
+.settings-arrow {
+  color: #a5adba;
+  font-size: 24px;
+}
+
+.logout-button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid #f0dddd;
+  border-radius: 18px;
+  background: #ffffff;
+  text-align: left;
+  cursor: pointer;
+
+  strong,
+  small {
+    display: block;
+  }
+
+  strong {
+    color: #c9514c;
+    font-size: 14px;
+  }
+
+  small {
+    margin-top: 3px;
+    color: #9c7774;
+    font-size: 11px;
+  }
+}
+
+.logout-icon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  place-items: center;
+  border-radius: 13px;
+  background: #fff0ef;
+  color: #d85d57;
+  font-size: 18px;
+}
+
+@media (max-width: 480px) {
+  .more-page {
+    padding-inline: 14px;
+  }
+}

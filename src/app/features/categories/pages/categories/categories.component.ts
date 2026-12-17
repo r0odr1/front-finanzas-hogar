@@ -1,8 +1,8 @@
 import { Component, inject, signal } from '@angular/core';
+import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import {
   AlertController,
-  IonButton,
   IonContent,
   IonInput,
   IonItem,
@@ -20,7 +20,6 @@ import {
   styleUrls: ['./categories.component.scss'],
   imports: [
     FormsModule,
-    IonButton,
     IonContent,
     IonInput,
     IonItem,
@@ -31,6 +30,7 @@ export class CategoriesComponent {
   private readonly householdService = inject(HouseholdService);
   private readonly categoryService = inject(CategoryService);
   private readonly alertController = inject(AlertController);
+  private readonly router = inject(Router);
 
   categories = signal<Category[]>([]);
   loading = signal(true);
@@ -44,6 +44,10 @@ export class CategoriesComponent {
 
   ionViewWillEnter(): void {
     this.loadData();
+  }
+
+  goBack(): void {
+    this.router.navigate(['/tabs/more']);
   }
 
   private loadData(): void {

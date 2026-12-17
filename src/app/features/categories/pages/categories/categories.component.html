@@ -1,77 +1,143 @@
-<ion-content class="ion-padding">
-
-  <h1>Categorías</h1>
-
-  @if (error()) {
-    <p>{{ error() }}</p>
-  }
-
-  @if (success()) {
-    <p>{{ success() }}</p>
-  }
-
-  <ion-item>
-    <ion-label position="stacked">
-      {{ editingCategoryId ? 'Editar categoría' : 'Nueva categoría' }}
-    </ion-label>
-
-    <ion-input
-      type="text"
-      [(ngModel)]="name">
-    </ion-input>
-  </ion-item>
-
-  <ion-button
-    expand="block"
-    class="ion-margin-top"
-    [disabled]="saving()"
-    (click)="save()">
-    {{
-      saving()
-        ? 'Guardando...'
-        : editingCategoryId
-          ? 'Guardar cambios'
-          : 'Crear categoría'
-    }}
-  </ion-button>
-
-  @if (editingCategoryId) {
-    <ion-button
-      expand="block"
-      fill="outline"
-      (click)="cancelEdit()">
-      Cancelar edición
-    </ion-button>
-  }
-
-  @if (loading()) {
-    <p>Cargando categorías...</p>
-  }
-
-  @if (!loading() && categories().length === 0) {
-    <p>No hay categorías activas.</p>
-  }
-
-  @for (category of categories(); track category.id) {
-    <div>
-
-      <h3>{{ category.name }}</h3>
-
-      <button
-        type="button"
-        (click)="edit(category)">
-        Editar
+<ion-content>
+  <div class="categories-page">
+    <header class="page-header">
+      <button class="back-button" type="button" (click)="goBack()">
+        ←
       </button>
 
-      <button
-        type="button"
-        (click)="confirmDelete(category)">
-        Eliminar
-      </button>
+      <div>
+        <p class="eyebrow">Configuración</p>
+        <h1>Categorías</h1>
+        <p class="page-description">
+          Organiza tus movimientos financieros.
+        </p>
+      </div>
+    </header>
 
-      <hr />
+    @if (loading()) {
+      <div class="state-container">
+        <div class="loader"></div>
+        <h2>Cargando categorías</h2>
+      </div>
+    }
 
-    </div>
-  }
+    @if (!loading()) {
+      <section class="form-card">
+        <div class="section-heading">
+          <p class="eyebrow">
+            {{ editingCategoryId ? 'Edición' : 'Nueva' }}
+          </p>
 
+          <h2>
+            {{ editingCategoryId ? 'Editar categoría' : 'Crear categoría' }}
+          </h2>
+        </div>
+
+        <ion-item lines="none">
+          <ion-label position="stacked">Nombre</ion-label>
+
+          <ion-input
+            type="text"
+            placeholder="Ej. Alimentación"
+            [(ngModel)]="name"
+          >
+          </ion-input>
+        </ion-item>
+
+        @if (error()) {
+          <div class="message error-message">
+            <span>⚠️</span>
+            <p>{{ error() }}</p>
+          </div>
+        }
+
+        @if (success()) {
+          <div class="message success-message">
+            <span>✓</span>
+            <p>{{ success() }}</p>
+          </div>
+        }
+
+        <div
+          class="form-actions"
+          [class.editing]="!!editingCategoryId"
+        >
+          @if (editingCategoryId) {
+            <button
+              class="secondary-button"
+              type="button"
+              (click)="cancelEdit()"
+            >
+              Cancelar
+            </button>
+          }
+
+          <button
+            class="primary-button"
+            type="button"
+            [disabled]="saving()"
+            (click)="save()"
+          >
+            {{
+              saving()
+                ? 'Guardando...'
+                : editingCategoryId
+                  ? 'Guardar cambios'
+                  : 'Crear categoría'
+            }}
+          </button>
+        </div>
+      </section>
+
+      <div class="list-heading">
+        <div>
+          <p class="eyebrow">Disponibles</p>
+          <h2>Tus categorías</h2>
+        </div>
+
+        <span>{{ categories().length }}</span>
+      </div>
+
+      @if (categories().length === 0) {
+        <div class="empty-card">
+          <div class="state-icon">🏷️</div>
+          <h3>Sin categorías</h3>
+          <p>Crea tu primera categoría para organizar los movimientos.</p>
+        </div>
+      }
+
+      <section class="categories-list">
+        @for (category of categories(); track category.id) {
+          <article class="category-card">
+            <div class="category-icon">
+              #
+            </div>
+
+            <div class="category-content">
+              <strong>{{ category.name }}</strong>
+              <span>Categoría activa</span>
+            </div>
+
+            <div class="category-actions">
+              <button
+                class="edit-button"
+                type="button"
+                (click)="edit(category)"
+              >
+                Editar
+              </button>
+
+              <button
+                class="delete-button"
+                type="button"
+                (click)="confirmDelete(category)"
+              >
+                Eliminar
+              </button>
+            </div>
+          </article>
+        }
+      </section>
+    }
+  </div>
 </ion-content>

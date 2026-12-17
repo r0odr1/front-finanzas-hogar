@@ -1,8 +1,8 @@
 import { Component, inject, signal } from '@angular/core';
+import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import {
   AlertController,
-  IonButton,
   IonContent,
   IonInput,
   IonItem,
@@ -26,7 +26,6 @@ import {
   styleUrls: ['./budgets.component.scss'],
   imports: [
     FormsModule,
-    IonButton,
     IonContent,
     IonInput,
     IonItem,
@@ -40,6 +39,7 @@ export class BudgetsComponent {
   private readonly movementService = inject(MovementService);
   private readonly budgetService = inject(BudgetService);
   private readonly alertController = inject(AlertController);
+  private readonly router = inject(Router);
 
   catalogs = signal<MovementCatalogsResponse | null>(null);
   budgets = signal<Budget[]>([]);
@@ -317,5 +317,13 @@ export class BudgetsComponent {
       currency: 'COP',
       maximumFractionDigits: 0,
     }).format(value);
+  }
+
+    goBack(): void {
+    this.router.navigate(['/tabs/more']);
+  }
+
+  getSelectedMonthName(): string {
+    return this.months.find((month) => month.value === this.selectedMonth)?.name ?? '';
   }
 }
