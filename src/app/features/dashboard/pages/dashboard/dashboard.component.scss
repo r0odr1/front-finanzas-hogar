@@ -3,7 +3,7 @@
 }
 
 ion-content {
-  --background: #f5f7fb;
+  --background: var(--app-background);
 }
 
 .dashboard {
@@ -22,7 +22,7 @@ ion-content {
 
   h1 {
     margin: 3px 0 4px;
-    color: #182033;
+    color: var(--app-title);
     font-size: 27px;
     font-weight: 750;
     letter-spacing: -0.7px;
@@ -31,7 +31,7 @@ ion-content {
 
 .eyebrow {
   margin: 0;
-  color: #7d8799;
+  color: var(--app-text-muted);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.8px;
@@ -51,8 +51,8 @@ ion-content {
   flex: 0 0 44px;
   place-items: center;
   border-radius: 14px;
-  background: #182033;
-  color: #ffffff;
+  background: var(--app-primary);
+  color: var(--app-primary-contrast);
   font-size: 13px;
   font-weight: 750;
 }
@@ -60,9 +60,9 @@ ion-content {
 .balance-card {
   padding: 22px;
   border-radius: 24px;
-  background: #182033;
+  background: var(--app-primary);
   box-shadow: 0 14px 34px rgba(24, 32, 51, 0.16);
-  color: #ffffff;
+  color: var(--app-primary-contrast);
 }
 
 .balance-heading {
@@ -78,7 +78,7 @@ ion-content {
   padding: 5px 9px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
+  color: var(--app-primary-contrast);
   font-size: 11px;
   font-weight: 650;
 }
@@ -120,7 +120,7 @@ ion-content {
   strong {
     display: block;
     margin-top: 3px;
-    color: #ffffff;
+    color: var(--app-primary-contrast);
     font-size: 14px;
   }
 }
@@ -138,9 +138,9 @@ ion-content {
   gap: 12px;
   min-width: 0;
   padding: 17px;
-  border: 1px solid #eaedf3;
+  border: 1px solid var(--app-border-card);
   border-radius: 19px;
-  background: #ffffff;
+  background: var(--app-surface);
 
   span {
     display: block;
@@ -152,7 +152,7 @@ ion-content {
   strong {
     display: block;
     overflow: hidden;
-    color: #20283a;
+    color: var(--app-text);
     font-size: 15px;
     font-weight: 700;
     text-overflow: ellipsis;
@@ -193,7 +193,7 @@ ion-content {
 
   h2 {
     margin: 3px 0 0;
-    color: #20283a;
+    color: var(--app-text);
     font-size: 19px;
     font-weight: 730;
     letter-spacing: -0.35px;
@@ -204,15 +204,15 @@ ion-content {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   overflow: hidden;
-  border: 1px solid #eaedf3;
+  border: 1px solid var(--app-border-card);
   border-radius: 19px;
-  background: #ffffff;
+  background: var(--app-surface);
 
   div {
     padding: 18px;
 
     &:first-child {
-      border-right: 1px solid #eaedf3;
+      border-right: 1px solid var(--app-border-card);
     }
   }
 
@@ -225,7 +225,7 @@ ion-content {
 
   strong {
     display: block;
-    color: #20283a;
+    color: var(--app-text);
     font-size: 16px;
   }
 }
@@ -237,9 +237,9 @@ ion-content {
 
 .member-card {
   padding: 17px;
-  border: 1px solid #eaedf3;
+  border: 1px solid var(--app-border-card);
   border-radius: 19px;
-  background: #ffffff;
+  background: var(--app-surface);
 }
 
 .member-header {
@@ -270,7 +270,7 @@ ion-content {
   }
 
   strong {
-    color: #20283a;
+    color: var(--app-text);
     font-size: 15px;
   }
 
@@ -296,7 +296,7 @@ ion-content {
   gap: 12px;
   margin-top: 16px;
   padding-top: 14px;
-  border-top: 1px solid #f0f2f6;
+  border-top: 1px solid var(--app-border-soft);
 
   span {
     display: block;
@@ -313,16 +313,16 @@ ion-content {
 
 .categories-list {
   overflow: hidden;
-  border: 1px solid #eaedf3;
+  border: 1px solid var(--app-border-card);
   border-radius: 19px;
-  background: #ffffff;
+  background: var(--app-surface);
 }
 
 .category-row {
   padding: 16px 17px;
 
   & + & {
-    border-top: 1px solid #f0f2f6;
+    border-top: 1px solid var(--app-border-soft);
   }
 }
 
@@ -360,9 +360,9 @@ ion-content {
 
 .empty-card {
   padding: 25px;
-  border: 1px solid #eaedf3;
+  border: 1px solid var(--app-border-card);
   border-radius: 19px;
-  background: #ffffff;
+  background: var(--app-surface);
   color: #7f899a;
   text-align: center;
 
@@ -387,7 +387,7 @@ ion-content {
 
   h2 {
     margin: 14px 0 5px;
-    color: #20283a;
+    color: var(--app-text);
     font-size: 20px;
   }
 
@@ -417,8 +417,8 @@ ion-content {
   padding: 11px 18px;
   border: 0;
   border-radius: 12px;
-  background: #182033;
-  color: #ffffff;
+  background: var(--app-primary);
+  color: var(--app-primary-contrast);
   font: inherit;
   font-size: 13px;
   font-weight: 650;
@@ -443,7 +443,7 @@ ion-content {
 
   .income-detail div:first-child {
     border-right: 0;
-    border-bottom: 1px solid #eaedf3;
+    border-bottom: 1px solid var(--app-border-card);
   }
 
   .balance-footer {

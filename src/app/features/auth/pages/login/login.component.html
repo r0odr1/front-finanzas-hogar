@@ -1,35 +1,77 @@
-<ion-content class="ion-padding">
-  <div class="login-container">
-    <h1>Finanzas Hogar</h1>
-    <p>Inicia sesión para continuar.</p>
+<ion-content>
+  <div class="login-page">
+    <section class="brand-section">
+      <div class="brand-icon">
+        $
+      </div>
 
-    <ion-item>
-      <ion-input
-        label="Correo"
-        labelPlacement="stacked"
-        type="email"
-        [(ngModel)]="email">
-      </ion-input>
-    </ion-item>
+      <p class="eyebrow">Finanzas del hogar</p>
 
-    <ion-item>
-      <ion-input
-        label="Contraseña"
-        labelPlacement="stacked"
-        type="password"
-        [(ngModel)]="password">
-      </ion-input>
-    </ion-item>
+      <h1>Controla tus finanzas en un solo lugar.</h1>
 
-    @if (error()) {
-      <p class="error">{{ error() }}</p>
-    }
+      <p class="brand-description">
+        Registra movimientos, revisa tus ingresos y gastos y mantén el control del presupuesto familiar.
+      </p>
+    </section>
 
-    <ion-button
-      expand="block"
-      [disabled]="loading()"
-      (click)="login()">
-      {{ loading() ? 'Ingresando...' : 'Ingresar' }}
-    </ion-button>
+    <section class="login-card">
+      <div class="login-heading">
+        <p class="eyebrow">Bienvenido</p>
+        <h2>Iniciar sesión</h2>
+        <p>Ingresa tus datos para continuar.</p>
+      </div>
+
+      <div class="fields">
+        <ion-item lines="none">
+          <ion-input
+            label="Correo"
+            labelPlacement="stacked"
+            type="email"
+            inputmode="email"
+            autocomplete="email"
+            placeholder="correo@ejemplo.com"
+            [(ngModel)]="email"
+          >
+          </ion-input>
+        </ion-item>
+
+        <ion-item lines="none">
+          <ion-input
+            label="Contraseña"
+            labelPlacement="stacked"
+            type="password"
+            autocomplete="current-password"
+            placeholder="Tu contraseña"
+            [(ngModel)]="password"
+          >
+          </ion-input>
+        </ion-item>
+      </div>
+
+      @if (error()) {
+        <div class="error-message">
+          <span>⚠️</span>
+          <p>{{ error() }}</p>
+        </div>
+      }
+
+      <button
+        class="login-button"
+        type="button"
+        [disabled]="loading()"
+        (click)="login()"
+      >
+        @if (loading()) {
+          <span class="button-loader"></span>
+          Ingresando...
+        } @else {
+          Ingresar
+        }
+      </button>
+
+      <p class="security-message">
+        Tu información se mantiene protegida dentro de tu cuenta.
+      </p>
+    </section>
   </div>
 </ion-content>

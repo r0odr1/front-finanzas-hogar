@@ -1,2 +1,35 @@
-// For information on how to create your own theme, please refer to:
-// https://ionicframework.com/docs/theming/
+:root {
+  --app-background: #f5f7fb;
+  --app-surface: #ffffff;
+  --app-surface-soft: #f7f8fb;
+
+  --app-title: #182033;
+  --app-text: #20283a;
+  --app-text-muted: #7d8799;
+  --app-text-soft: #929bad;
+
+  --app-border: #e7eaf0;
+  --app-border-soft: #f0f2f5;
+  --app-border-card: #eaedf3;
+
+  --app-primary: #182033;
+  --app-primary-contrast: #ffffff;
+}
+
+html.ion-palette-dark {
+  --app-background: #0f1420;
+  --app-surface: #171e2d;
+  --app-surface-soft: #202838;
+
+  --app-title: #f6f8fc;
+  --app-text: #e9edf5;
+  --app-text-muted: #9ca7ba;
+  --app-text-soft: #818da2;
+
+  --app-border: #293244;
+  --app-border-soft: #252e3e;
+  --app-border-card: #2b3548;
+
+  --app-primary: #e8edf7;
+  --app-primary-contrast: #182033;
+}

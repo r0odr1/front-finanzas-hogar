@@ -1,7 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { IonButton, IonContent, IonInput, IonItem } from '@ionic/angular';
+import { IonContent, IonInput, IonItem } from '@ionic/angular';
 import { AuthService } from '../../../../core/services/auth.service';
 
 @Component({
@@ -9,7 +9,7 @@ import { AuthService } from '../../../../core/services/auth.service';
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.scss'],
   standalone: true,
-  imports: [FormsModule, IonContent, IonItem, IonInput, IonButton],
+  imports: [FormsModule, IonContent, IonItem, IonInput],
 })
 export class LoginComponent {
   private readonly authService = inject(AuthService);

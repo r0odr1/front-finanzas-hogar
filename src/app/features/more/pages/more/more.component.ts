@@ -1,17 +1,19 @@
 import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
-import { IonContent } from '@ionic/angular';
+import { IonContent, IonToggle } from '@ionic/angular';
 import { AuthService } from '../../../../core/services/auth.service';
+import { ThemeService } from '../../../../core/services/theme.service';
 
 @Component({
   selector: 'app-more',
   templateUrl: './more.component.html',
   styleUrls: ['./more.component.scss'],
-  imports: [IonContent],
+  imports: [IonContent, IonToggle],
 })
 export class MoreComponent {
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
+  readonly themeService = inject(ThemeService);
 
   logout(): void {
     this.authService.logout();
@@ -28,5 +30,9 @@ export class MoreComponent {
 
   goToBudgets(): void {
     this.router.navigate(['/tabs/budgets']);
+  }
+
+  setDarkMode(enabled: boolean): void {
+    this.themeService.setDarkMode(enabled);
   }
 }

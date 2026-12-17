@@ -3,7 +3,7 @@
 }
 
 ion-content {
-  --background: #f5f7fb;
+  --background: var(--app-background);
 }
 
 .more-page {
@@ -18,7 +18,7 @@ ion-content {
 
   h1 {
     margin: 3px 0 4px;
-    color: #182033;
+    color: var(--app-title);
     font-size: 27px;
     font-weight: 750;
     letter-spacing: -0.7px;
@@ -27,7 +27,7 @@ ion-content {
 
 .eyebrow {
   margin: 0;
-  color: #7d8799;
+  color: var(--app-text-muted);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.8px;
@@ -50,16 +50,16 @@ ion-content {
 
   h2 {
     margin: 3px 0 0;
-    color: #20283a;
+    color: var(--app-text);
     font-size: 18px;
   }
 }
 
 .settings-list {
   overflow: hidden;
-  border: 1px solid #e7eaf0;
   border-radius: 20px;
-  background: #ffffff;
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
 }
 
 .settings-item {
@@ -69,8 +69,8 @@ ion-content {
   gap: 12px;
   padding: 16px;
   border: 0;
-  border-bottom: 1px solid #f0f2f5;
-  background: #ffffff;
+  border-bottom: 1px solid var(--app-border-soft);
+  background: var(--app-surface);
   text-align: left;
   cursor: pointer;
 
@@ -79,7 +79,7 @@ ion-content {
   }
 
   &:active {
-    background: #f8f9fb;
+    background: var(--app-surface-soft);
   }
 }
 
@@ -119,13 +119,13 @@ ion-content {
   }
 
   strong {
-    color: #20283a;
+    color: var(--app-text);
     font-size: 14px;
   }
 
   small {
     margin-top: 3px;
-    color: #929bad;
+    color: var(--app-text-soft);
     font-size: 11px;
   }
 }
@@ -143,7 +143,7 @@ ion-content {
   padding: 16px;
   border: 1px solid #f0dddd;
   border-radius: 18px;
-  background: #ffffff;
+  background: var(--app-surface);
   text-align: left;
   cursor: pointer;
 
@@ -180,4 +180,54 @@ ion-content {
   .more-page {
     padding-inline: 14px;
   }
+}
+
+.appearance-section {
+  margin-bottom: 26px;
+}
+
+.appearance-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--app-border);
+  border-radius: 18px;
+  background: var(--app-surface);
+}
+
+.appearance-icon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  place-items: center;
+  border-radius: 13px;
+  background: #e9edf7;
+  font-size: 17px;
+}
+
+.appearance-content {
+  min-width: 0;
+  flex: 1;
+
+  strong,
+  small {
+    display: block;
+  }
+
+  strong {
+    color: var(--app-text);
+    font-size: 14px;
+  }
+
+  small {
+    margin-top: 3px;
+    color: var(--app-text-soft);
+    font-size: 11px;
+  }
+}
+
+html.ion-palette-dark .appearance-icon {
+  background: #252f43;
 }

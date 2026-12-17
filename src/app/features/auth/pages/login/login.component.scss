@@ -1,17 +1,259 @@
-.login-container {
-  max-width: 420px;
-  margin: 80px auto 0;
+:host {
+  display: block;
 }
 
-ion-item {
-  margin-bottom: 16px;
+ion-content {
+  --background: var(--app-background);
 }
 
-ion-button {
-  margin-top: 24px;
+.login-page {
+  display: grid;
+  min-height: 100%;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 48px;
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 40px 28px;
 }
 
-.error {
-  margin-top: 16px;
-  color: var(--ion-color-danger);
+.brand-section {
+  max-width: 450px;
+
+  h1 {
+    margin: 10px 0 14px;
+    color: var(--app-title);
+    font-size: 42px;
+    font-weight: 780;
+    line-height: 1.05;
+    letter-spacing: -1.6px;
+  }
+}
+
+.brand-icon {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  margin-bottom: 24px;
+  place-items: center;
+  border-radius: 18px;
+  background: var(--app-primary);
+  color: var(--app-primary-contrast);
+  font-size: 25px;
+  font-weight: 750;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--app-text-muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.brand-description {
+  max-width: 400px;
+  margin: 0;
+  color: #7f899a;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.login-card {
+  padding: 28px;
+  border: 1px solid #e5e9f0;
+  border-radius: 26px;
+  background: var(--app-surface);
+  box-shadow: 0 18px 50px rgb(25 36 58 / 7%);
+}
+
+.login-heading {
+  margin-bottom: 22px;
+
+  h2 {
+    margin: 4px 0 5px;
+    color: var(--app-text);
+    font-size: 24px;
+  }
+
+  p:last-child {
+    margin: 0;
+    color: #8a94a6;
+    font-size: 13px;
+  }
+}
+
+.fields {
+  display: grid;
+  gap: 12px;
+
+  ion-item {
+    --background: var(--app-surface-soft);
+    --color: var(--app-text);
+    --border-radius: 14px;
+    --padding-start: 14px;
+    --inner-padding-end: 10px;
+    --min-height: 66px;
+
+    border-radius: 14px;
+  }
+
+  ion-input {
+    --color: var(--app-text);
+    --placeholder-color: #9aa4b5;
+    --placeholder-opacity: 1;
+
+    color: var(--app-text);
+    font-size: 14px;
+  }
+}
+
+.error-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 11px 13px;
+  border-radius: 11px;
+  background: #fff0ef;
+  color: #b94e49;
+
+  p {
+    margin: 0;
+    font-size: 12px;
+  }
+}
+
+.login-button {
+  display: flex;
+  width: 100%;
+  min-height: 49px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 18px;
+  border: 0;
+  border-radius: 13px;
+  background: var(--app-primary);
+  color: var(--app-primary-contrast);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.65;
+  }
+}
+
+.button-loader {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgb(255 255 255 / 35%);
+  border-top-color: var(--app-primary-contrast);
+  border-radius: 50%;
+  animation: spin 700ms linear infinite;
+}
+
+.security-message {
+  margin: 15px 0 0;
+  color: #9aa3b2;
+  font-size: 10px;
+  line-height: 1.45;
+  text-align: center;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 720px) {
+  .login-page {
+    display: flex;
+    min-height: 100%;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+    padding: 24px 18px;
+  }
+
+  .brand-section {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+
+    h1 {
+      max-width: 340px;
+      margin: 8px 0 10px;
+      font-size: 30px;
+      line-height: 1.08;
+      letter-spacing: -1px;
+    }
+  }
+
+  .brand-icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 14px;
+    border-radius: 14px;
+    font-size: 21px;
+  }
+
+  .brand-description {
+    max-width: 350px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .login-card {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 20px;
+    border-radius: 20px;
+  }
+
+  .login-heading {
+    margin-bottom: 16px;
+
+    h2 {
+      font-size: 22px;
+    }
+  }
+
+  .fields {
+    gap: 10px;
+
+    ion-item {
+      --min-height: 60px;
+    }
+  }
+
+  .login-button {
+    min-height: 46px;
+    margin-top: 16px;
+  }
+
+  .security-message {
+    margin-top: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-page {
+    padding: 20px 14px;
+  }
+
+  .brand-section h1 {
+    font-size: 28px;
+  }
+
+  .login-card {
+    padding: 18px;
+  }
 }
