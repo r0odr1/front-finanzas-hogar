@@ -1,9 +1,9 @@
 import { Component, inject, signal } from '@angular/core';
+import { forkJoin } from 'rxjs';
 import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import {
   AlertController,
-  IonButton,
   IonContent,
   IonItem,
   IonLabel,
@@ -12,6 +12,19 @@ import {
 } from '@ionic/angular';
 import { HouseholdService } from '../../../../core/services/household.service';
 import { Movement, MovementCatalogsResponse, MovementService } from '../../../../core/services/movement.service';
+import { MonthlyIncome, MonthlyIncomeEntry, MonthlyIncomeService } from '../../../../core/services/monthly-income.service';
+
+type ActivityItem =
+  | {
+      kind: 'MOVEMENT';
+      date: string;
+      movement: Movement;
+    }
+  | {
+      kind: 'MONTHLY_INCOME';
+      date: string;
+      income: MonthlyIncomeEntry;
+    };
 
 @Component({
   selector: 'app-movements',
@@ -19,7 +32,6 @@ import { Movement, MovementCatalogsResponse, MovementService } from '../../../..
   styleUrls: ['./movements.component.scss'],
   imports: [
     FormsModule,
-    IonButton,
     IonContent,
     IonItem,
     IonLabel,
@@ -32,11 +44,15 @@ export class MovementsComponent {
   private readonly movementService = inject(MovementService);
   private readonly router = inject(Router);
   private readonly alertController = inject(AlertController);
+  private readonly monthlyIncomeService = inject(MonthlyIncomeService);
 
   movements = signal<Movement[]>([]);
+  monthlyIncomes = signal<MonthlyIncome[]>([]);
+  monthlyIncomeEntries = signal<MonthlyIncomeEntry[]>([]);
   loading = signal(true);
   error = signal('');
   noHousehold = signal(false);
+  filtersOpen = signal(false);
 
   catalogs = signal<MovementCatalogsResponse | null>(null);
 
@@ -69,7 +85,7 @@ export class MovementsComponent {
     this.loadMovements();
   }
 
-  private loadMovements(): void {
+  loadMovements(): void {
     this.loading.set(true);
     this.error.set('');
     this.noHousehold.set(false);
@@ -114,8 +130,8 @@ export class MovementsComponent {
     this.loading.set(true);
     this.error.set('');
 
-    this.movementService
-      .getMovements(
+    forkJoin({
+      movements: this.movementService.getMovements(
         this.householdId,
         this.currentYear,
         this.selectedMonth,
@@ -125,21 +141,71 @@ export class MovementsComponent {
           accountId: this.selectedAccountId || undefined,
           categoryId: this.selectedCategoryId || undefined,
         },
-      )
-      .subscribe({
-        next: (response) => {
-          this.movements.set(response.movements);
-          this.loading.set(false);
-        },
-        error: (error) => {
-          console.error('Error consultando movimientos:', error);
-          this.error.set('No fue posible consultar los movimientos.');
-          this.loading.set(false);
-        },
-      });
+      ),
+      monthlyIncomes: this.monthlyIncomeService.getMonthlyIncomes(
+        this.householdId,
+        this.currentYear,
+        this.selectedMonth,
+      ),
+    }).subscribe({
+      next: ({ movements, monthlyIncomes }) => {
+        this.movements.set(movements.movements);
+
+        const filteredMonthlyIncomes = monthlyIncomes.incomes.filter((income) => {
+          if (this.selectedType === 'EXPENSE') {
+            return false;
+          }
+
+          if (this.selectedCategoryId) {
+            return false;
+          }
+
+          if (this.selectedMemberId && income.member.id !== this.selectedMemberId) {
+            return false;
+          }
+
+          if (this.selectedAccountId && income.account.id !== this.selectedAccountId) {
+            return false;
+          }
+
+          return income.amount > 0;
+        });
+
+        const filteredMonthlyIncomeEntries = monthlyIncomes.entries.filter((income) => {
+          if (this.selectedType === 'EXPENSE') {
+            return false;
+          }
+
+          if (this.selectedCategoryId) {
+            return false;
+          }
+
+          if (this.selectedMemberId && income.member.id !== this.selectedMemberId) {
+            return false;
+          }
+
+          if (this.selectedAccountId && income.account.id !== this.selectedAccountId) {
+            return false;
+          }
+
+          return income.amount > 0;
+        });
+
+        this.monthlyIncomes.set(filteredMonthlyIncomes);
+        this.monthlyIncomeEntries.set(filteredMonthlyIncomeEntries);
+
+        this.loading.set(false);
+      },
+      error: (error) => {
+        console.error('Error consultando movimientos:', error);
+        this.error.set('No fue posible consultar los movimientos.');
+        this.loading.set(false);
+      },
+    });
   }
 
   applyFilters(): void {
+    this.filtersOpen.set(false);
     this.loadFilteredMovements();
   }
 
@@ -149,8 +215,66 @@ export class MovementsComponent {
     this.selectedMemberId = '';
     this.selectedAccountId = '';
     this.selectedCategoryId = '';
+    this.filtersOpen.set(false);
 
     this.loadFilteredMovements();
+  }
+
+  toggleFilters(): void {
+    this.filtersOpen.update((value) => !value);
+  }
+
+  getSelectedMonthName(): string {
+    return this.months.find((month) => month.value === this.selectedMonth)?.name ?? '';
+  }
+
+  getTotalExpenses(): number {
+    return this.movements()
+      .filter((movement) => movement.type === 'EXPENSE')
+      .reduce((total, movement) => total + movement.amount, 0);
+  }
+
+  getTotalIncome(): number {
+    const movementsIncome = this.movements()
+      .filter((movement) => movement.type === 'INCOME')
+      .reduce((total, movement) => total + movement.amount, 0);
+
+    const monthlyIncome = this.monthlyIncomes()
+      .reduce((total, income) => total + income.amount, 0);
+
+    return movementsIncome + monthlyIncome;
+  }
+
+  getActivityItems(): ActivityItem[] {
+    const movementItems: ActivityItem[] = this.movements().map((movement) => ({
+      kind: 'MOVEMENT',
+      date: movement.occurredAt,
+      movement,
+    }));
+
+    const monthlyIncomeItems: ActivityItem[] = this.monthlyIncomeEntries().map((income) => ({
+      kind: 'MONTHLY_INCOME',
+      date: income.occurredAt,
+      income,
+    }));
+
+    return [...movementItems, ...monthlyIncomeItems]
+      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  }
+
+  getVisibleMovementsCount(): number {
+    return this.getActivityItems().length;
+  }
+
+  getActiveFiltersCount(): number {
+    let total = 0;
+
+    if (this.selectedType) total++;
+    if (this.selectedMemberId) total++;
+    if (this.selectedAccountId) total++;
+    if (this.selectedCategoryId) total++;
+
+    return total;
   }
 
   formatCurrency(value: number): string {
@@ -163,10 +287,32 @@ export class MovementsComponent {
 
   formatDate(value: string): string {
     return new Intl.DateTimeFormat('es-CO', {
-      year: 'numeric',
-      month: '2-digit',
       day: '2-digit',
+      month: 'short',
+      year: 'numeric',
     }).format(new Date(value));
+  }
+
+  getSourceLabel(source: Movement['source']): string {
+    const labels: Record<Movement['source'], string> = {
+      APP: 'App',
+      TELEGRAM: 'Telegram',
+      EXCEL: 'Excel',
+      MIGRATION: 'Histórico',
+    };
+
+    return labels[source];
+  }
+
+  getMonthlyIncomeSourceLabel(source: MonthlyIncomeEntry['source']): string {
+    const labels: Record<MonthlyIncomeEntry['source'], string> = {
+      APP: 'App',
+      TELEGRAM: 'Telegram',
+      EXCEL: 'Excel',
+      MIGRATION: 'Histórico',
+    };
+
+    return labels[source];
   }
 
   editMovement(movement: Movement): void {
@@ -178,36 +324,34 @@ export class MovementsComponent {
   }
 
   async confirmDelete(movement: Movement): Promise<void> {
-  const alert = await this.alertController.create({
-    header: 'Eliminar movimiento',
-    message: `¿Seguro que deseas eliminar "${movement.description}"?`,
-    buttons: [
-      {
-        text: 'Cancelar',
-        role: 'cancel',
-      },
-      {
-        text: 'Eliminar',
-        role: 'destructive',
-        handler: () => {
-          this.deleteMovement(movement);
+    const alert = await this.alertController.create({
+      header: 'Eliminar movimiento',
+      message: `¿Seguro que deseas eliminar "${movement.description}"?`,
+      buttons: [
+        {
+          text: 'Cancelar',
+          role: 'cancel',
         },
-      },
-    ],
-  });
+        {
+          text: 'Eliminar',
+          role: 'destructive',
+          handler: () => {
+            this.deleteMovement(movement);
+          },
+        },
+      ],
+    });
 
-  await alert.present();
-}
-
-private deleteMovement(movement: Movement): void {
-  if (!this.householdId) {
-    this.error.set('No se encontró el hogar.');
-    return;
+    await alert.present();
   }
 
-  this.movementService
-    .deleteMovement(this.householdId, movement.id)
-    .subscribe({
+  private deleteMovement(movement: Movement): void {
+    if (!this.householdId) {
+      this.error.set('No se encontró el hogar.');
+      return;
+    }
+
+    this.movementService.deleteMovement(this.householdId, movement.id).subscribe({
       next: () => {
         this.movements.update((movements) =>
           movements.filter((item) => item.id !== movement.id),
@@ -215,10 +359,7 @@ private deleteMovement(movement: Movement): void {
       },
       error: (error) => {
         console.error('Error eliminando movimiento:', error);
-        this.error.set(
-          error?.error?.message ||
-            'No fue posible eliminar el movimiento.',
-        );
+        this.error.set(error?.error?.message || 'No fue posible eliminar el movimiento.');
       },
     });
   }

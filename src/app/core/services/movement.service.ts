@@ -6,7 +6,7 @@ import { environment } from '../../../environments/environment';
 export interface Movement {
   id: string;
   type: 'EXPENSE' | 'INCOME';
-  source: 'APP' | 'TELEGRAM' | 'MIGRATION';
+  source: 'APP' | 'TELEGRAM' | 'EXCEL' | 'MIGRATION';
   amount: number;
   description: string;
   occurredAt: string;

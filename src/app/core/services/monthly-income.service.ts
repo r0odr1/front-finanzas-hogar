@@ -20,8 +20,25 @@ export interface MonthlyIncome {
   };
 }
 
+export interface MonthlyIncomeEntry {
+  id: string;
+  externalId: string;
+  amount: number;
+  occurredAt: string;
+  source: 'APP' | 'TELEGRAM' | 'EXCEL' | 'MIGRATION';
+  member: {
+    id: string;
+    displayName: string;
+  };
+  account: {
+    id: string;
+    name: string;
+  };
+}
+
 interface MonthlyIncomesResponse {
   incomes: MonthlyIncome[];
+  entries: MonthlyIncomeEntry[];
   total: number;
 }
 

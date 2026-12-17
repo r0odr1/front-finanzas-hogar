@@ -1,160 +1,278 @@
-<ion-content class="ion-padding">
+<ion-content>
+  <div class="movements-page">
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">Finanzas del hogar</p>
+        <h1>Movimientos</h1>
+        <p class="period">{{ getSelectedMonthName() }} {{ currentYear }}</p>
+      </div>
 
-  <h1>Movimientos</h1>
+      <button class="filter-button" type="button" (click)="toggleFilters()">
+        <span>☰</span>
 
-  @if (catalogs()) {
-
-    <h2>Filtros</h2>
-
-    <ion-item>
-      <ion-label position="stacked">Mes</ion-label>
-      <ion-select [(ngModel)]="selectedMonth">
-        @for (month of months; track month.value) {
-          <ion-select-option [value]="month.value">
-            {{ month.name }}
-          </ion-select-option>
+        @if (getActiveFiltersCount() > 0) {
+          <span class="filter-count">
+            {{ getActiveFiltersCount() }}
+          </span>
         }
-      </ion-select>
-    </ion-item>
-
-    <ion-item>
-      <ion-label position="stacked">Tipo</ion-label>
-      <ion-select [(ngModel)]="selectedType">
-        <ion-select-option value="">
-          Todos
-        </ion-select-option>
-
-        <ion-select-option value="EXPENSE">
-          Gastos
-        </ion-select-option>
-
-        <ion-select-option value="INCOME">
-          Ingresos
-        </ion-select-option>
-      </ion-select>
-    </ion-item>
-
-    <ion-item>
-      <ion-label position="stacked">Persona</ion-label>
-      <ion-select [(ngModel)]="selectedMemberId">
-        <ion-select-option value="">
-          Todas
-        </ion-select-option>
-
-        @for (member of catalogs()!.members; track member.id) {
-          <ion-select-option [value]="member.id">
-            {{ member.displayName }}
-          </ion-select-option>
-        }
-      </ion-select>
-    </ion-item>
-
-    <ion-item>
-      <ion-label position="stacked">Cuenta</ion-label>
-      <ion-select [(ngModel)]="selectedAccountId">
-        <ion-select-option value="">
-          Todas
-        </ion-select-option>
-
-        @for (account of catalogs()!.accounts; track account.id) {
-          <ion-select-option [value]="account.id">
-            {{ account.name }}
-          </ion-select-option>
-        }
-      </ion-select>
-    </ion-item>
-
-    <ion-item>
-      <ion-label position="stacked">Categoría</ion-label>
-      <ion-select [(ngModel)]="selectedCategoryId">
-        <ion-select-option value="">
-          Todas
-        </ion-select-option>
-
-        @for (category of catalogs()!.categories; track category.id) {
-          <ion-select-option [value]="category.id">
-            {{ category.name }}
-          </ion-select-option>
-        }
-      </ion-select>
-    </ion-item>
-
-    <ion-button
-      expand="block"
-      class="ion-margin-top"
-      (click)="applyFilters()">
-      Aplicar filtros
-    </ion-button>
-
-    <ion-button
-      expand="block"
-      fill="outline"
-      (click)="clearFilters()">
-      Limpiar filtros
-    </ion-button>
-
-  }
-
-  @if (loading()) {
-    <p>Cargando movimientos...</p>
-  }
-
-  @if (!loading() && noHousehold()) {
-    <p>No tienes un hogar configurado.</p>
-  }
-
-  @if (!loading() && error()) {
-    <p>{{ error() }}</p>
-  }
-
-  @if (!loading() && !error() && !noHousehold() && movements().length === 0) {
-    <p>No hay movimientos que coincidan con los filtros seleccionados.</p>
-  }
-
-  @for (movement of movements(); track movement.id) {
-    <div>
-      <h3>{{ movement.description }}</h3>
-
-      <p>
-        Tipo:
-        {{ movement.type === 'EXPENSE' ? 'Gasto' : 'Ingreso' }}
-      </p>
-
-      <p>
-        Valor:
-        {{ formatCurrency(movement.amount) }}
-      </p>
-
-      <p>
-        Persona:
-        {{ movement.member.displayName }}
-      </p>
-
-      <p>
-        Cuenta:
-        {{ movement.account.name }}
-      </p>
-
-      <p>
-        Categoría:
-        {{ movement.category?.name ?? 'Sin categoría' }}
-      </p>
-
-      <p>
-        Fecha:
-        {{ formatDate(movement.occurredAt) }}
-      </p>
-
-      <button type="button" (click)="editMovement(movement)">
-        Editar
       </button>
+    </header>
 
-      <button type="button" (click)="confirmDelete(movement)">
-        Eliminar
-      </button>
+    @if (catalogs() && filtersOpen()) {
+      <section class="filters-card">
+        <div class="filters-heading">
+          <div>
+            <p class="eyebrow">Consulta</p>
+            <h2>Filtros</h2>
+          </div>
 
-      <hr />
-    </div>
-  }
+          <button type="button" class="close-button" (click)="toggleFilters()">
+            ×
+          </button>
+        </div>
 
+        <div class="filters-grid">
+          <ion-item lines="none">
+            <ion-label position="stacked">Mes</ion-label>
+            <ion-select [(ngModel)]="selectedMonth">
+              @for (month of months; track month.value) {
+                <ion-select-option [value]="month.value">
+                  {{ month.name }}
+                </ion-select-option>
+              }
+            </ion-select>
+          </ion-item>
+
+          <ion-item lines="none">
+            <ion-label position="stacked">Tipo</ion-label>
+            <ion-select [(ngModel)]="selectedType">
+              <ion-select-option value="">Todos</ion-select-option>
+              <ion-select-option value="EXPENSE">Gastos</ion-select-option>
+              <ion-select-option value="INCOME">Ingresos</ion-select-option>
+            </ion-select>
+          </ion-item>
+
+          <ion-item lines="none">
+            <ion-label position="stacked">Persona</ion-label>
+            <ion-select [(ngModel)]="selectedMemberId">
+              <ion-select-option value="">Todas</ion-select-option>
+
+              @for (member of catalogs()!.members; track member.id) {
+                <ion-select-option [value]="member.id">
+                  {{ member.displayName }}
+                </ion-select-option>
+              }
+            </ion-select>
+          </ion-item>
+
+          <ion-item lines="none">
+            <ion-label position="stacked">Cuenta</ion-label>
+            <ion-select [(ngModel)]="selectedAccountId">
+              <ion-select-option value="">Todas</ion-select-option>
+
+              @for (account of catalogs()!.accounts; track account.id) {
+                <ion-select-option [value]="account.id">
+                  {{ account.name }}
+                </ion-select-option>
+              }
+            </ion-select>
+          </ion-item>
+
+          <ion-item lines="none" class="category-filter">
+            <ion-label position="stacked">Categoría</ion-label>
+            <ion-select [(ngModel)]="selectedCategoryId">
+              <ion-select-option value="">Todas</ion-select-option>
+
+              @for (category of catalogs()!.categories; track category.id) {
+                <ion-select-option [value]="category.id">
+                  {{ category.name }}
+                </ion-select-option>
+              }
+            </ion-select>
+          </ion-item>
+        </div>
+
+        <div class="filter-actions">
+          <button class="secondary-button" type="button" (click)="clearFilters()">
+            Limpiar
+          </button>
+
+          <button class="primary-button" type="button" (click)="applyFilters()">
+            Aplicar filtros
+          </button>
+        </div>
+      </section>
+    }
+
+    @if (loading()) {
+      <div class="state-container">
+        <div class="loader"></div>
+        <h2>Cargando movimientos</h2>
+        <p>Estamos consultando tus movimientos financieros.</p>
+      </div>
+    }
+
+    @if (!loading() && noHousehold()) {
+      <div class="state-container">
+        <div class="state-icon">🏠</div>
+        <h2>Sin hogar configurado</h2>
+        <p>No encontramos un hogar asociado a tu cuenta.</p>
+      </div>
+    }
+
+    @if (!loading() && error()) {
+      <div class="state-container">
+        <div class="state-icon">⚠️</div>
+        <h2>No pudimos cargar los movimientos</h2>
+        <p>{{ error() }}</p>
+
+        <button class="primary-button retry-button" type="button" (click)="loadMovements()">
+          Reintentar
+        </button>
+      </div>
+    }
+
+    @if (!loading() && !error() && !noHousehold()) {
+      <section class="totals-grid">
+        <article class="total-card expense-total">
+          <span class="total-label">Gastos</span>
+          <strong>{{ formatCurrency(getTotalExpenses()) }}</strong>
+        </article>
+
+        <article class="total-card income-total">
+          <span class="total-label">Ingresos</span>
+          <strong>{{ formatCurrency(getTotalIncome()) }}</strong>
+        </article>
+      </section>
+
+      <div class="list-heading">
+        <div>
+          <p class="eyebrow">Actividad</p>
+          <h2>Movimientos del mes</h2>
+        </div>
+
+        <span>{{ getVisibleMovementsCount() }}</span>
+      </div>
+
+      @if (getActivityItems().length === 0) {
+        <div class="empty-card">
+          <div class="state-icon">📋</div>
+          <h3>Sin movimientos</h3>
+          <p>No hay movimientos que coincidan con los filtros seleccionados.</p>
+        </div>
+      }
+
+      <section class="movement-list">
+        @for (item of getActivityItems(); track item.kind === 'MOVEMENT' ? item.movement.id : item.income.id) {
+          @if (item.kind === 'MONTHLY_INCOME') {
+            <article class="movement-card monthly-income-card">
+              <div class="movement-icon income">
+                ↑
+              </div>
+
+              <div class="movement-content">
+                <div class="movement-main">
+                  <div class="movement-title">
+                    <strong>Ingreso mensual</strong>
+
+                    <div class="movement-meta">
+                      <span>{{ item.income.member.displayName }}</span>
+                      <span>•</span>
+                      <span>{{ item.income.account.name }}</span>
+                    </div>
+                  </div>
+
+                  <strong class="movement-amount income">
+                    +{{ formatCurrency(item.income.amount) }}
+                  </strong>
+                </div>
+
+                <div class="movement-footer">
+                  <div class="badges">
+                    <span class="category-badge monthly-income-badge">
+                      Ingreso base
+                    </span>
+
+                    <span class="source-badge">
+                      {{ getMonthlyIncomeSourceLabel(item.income.source) }}
+                    </span>
+                  </div>
+
+                  <span class="movement-date">
+                    {{ formatDate(item.income.occurredAt) }}
+                  </span>
+                </div>
+              </div>
+            </article>
+          }
+
+          @if (item.kind === 'MOVEMENT') {
+            <article class="movement-card">
+              <div
+                class="movement-icon"
+                [class.income]="item.movement.type === 'INCOME'"
+              >
+                {{ item.movement.type === 'EXPENSE' ? '↓' : '↑' }}
+              </div>
+
+              <div class="movement-content">
+                <div class="movement-main">
+                  <div class="movement-title">
+                    <strong>{{ item.movement.description }}</strong>
+
+                    <div class="movement-meta">
+                      <span>{{ item.movement.member.displayName }}</span>
+                      <span>•</span>
+                      <span>{{ item.movement.account.name }}</span>
+                    </div>
+                  </div>
+
+                  <strong
+                    class="movement-amount"
+                    [class.income]="item.movement.type === 'INCOME'"
+                  >
+                    {{ item.movement.type === 'EXPENSE' ? '-' : '+' }}{{ formatCurrency(item.movement.amount) }}
+                  </strong>
+                </div>
+
+                <div class="movement-footer">
+                  <div class="badges">
+                    <span class="category-badge">
+                      {{ item.movement.category?.name ?? 'Sin categoría' }}
+                    </span>
+
+                    <span class="source-badge">
+                      {{ getSourceLabel(item.movement.source) }}
+                    </span>
+                  </div>
+
+                  <span class="movement-date">
+                    {{ formatDate(item.movement.occurredAt) }}
+                  </span>
+                </div>
+
+                <div class="movement-actions">
+                  <button
+                    class="edit-button"
+                    type="button"
+                    (click)="editMovement(item.movement)"
+                  >
+                    Editar
+                  </button>
+
+                  <button
+                    class="delete-button"
+                    type="button"
+                    (click)="confirmDelete(item.movement)"
+                  >
+                    Eliminar
+                  </button>
+                </div>
+              </div>
+            </article>
+          }
+        }
+      </section>
+    }
+  </div>
 </ion-content>
