@@ -1,98 +1,177 @@
-<ion-content class="ion-padding">
+<ion-content>
+  <div class="register-page">
+    <header class="page-header">
+      @if (editing) {
+        <button class="back-button" type="button" (click)="goBack()">
+          ←
+        </button>
+      }
 
-  <h1>
-    {{ editing ? 'Editar movimiento' : 'Registrar movimiento' }}
-  </h1>
+      <div>
+        <p class="eyebrow">
+          {{ editing ? 'Actividad' : 'Finanzas del hogar' }}
+        </p>
 
-  @if (loading()) {
-    <p>Cargando datos...</p>
-  }
+        <h1>{{ getPageTitle() }}</h1>
 
-  @if (!loading() && error()) {
-    <p>{{ error() }}</p>
-  }
+        <p class="page-description">
+          {{ getPageDescription() }}
+        </p>
+      </div>
+    </header>
 
-  @if (!loading() && catalogs()) {
+    @if (loading()) {
+      <div class="state-container">
+        <div class="loader"></div>
+        <h2>Cargando datos</h2>
+        <p>Estamos preparando la información del movimiento.</p>
+      </div>
+    }
 
-    <ion-item>
-      <ion-label position="stacked">Tipo</ion-label>
-      <ion-select [(ngModel)]="type">
-        <ion-select-option value="EXPENSE">
-          Gasto
-        </ion-select-option>
+    @if (!loading() && error() && !catalogs()) {
+      <div class="state-container">
+        <div class="state-icon">⚠️</div>
+        <h2>No pudimos cargar los datos</h2>
+        <p>{{ error() }}</p>
+      </div>
+    }
 
-        <ion-select-option value="INCOME">
-          Ingreso
-        </ion-select-option>
-      </ion-select>
-    </ion-item>
+    @if (!loading() && catalogs()) {
+      <section class="form-card">
+        <div class="form-section">
+          <div class="section-heading">
+            <p class="eyebrow">Tipo</p>
+            <h2>¿Qué deseas registrar?</h2>
+          </div>
 
-    <ion-item>
-      <ion-label position="stacked">Persona</ion-label>
-      <ion-select [(ngModel)]="memberId">
-        @for (member of catalogs()!.members; track member.id) {
-          <ion-select-option [value]="member.id">
-            {{ member.displayName }}
-          </ion-select-option>
+          <div class="type-selector">
+            <button
+              type="button"
+              class="type-button expense"
+              [class.active]="type === 'EXPENSE'"
+              (click)="selectType('EXPENSE')"
+            >
+              <span class="type-icon">↓</span>
+
+              <span class="type-content">
+                <strong>Gasto</strong>
+                <small>Dinero que salió</small>
+              </span>
+            </button>
+
+            <button
+              type="button"
+              class="type-button income"
+              [class.active]="type === 'INCOME'"
+              (click)="selectType('INCOME')"
+            >
+              <span class="type-icon">↑</span>
+
+              <span class="type-content">
+                <strong>Ingreso</strong>
+                <small>Dinero que entró</small>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="section-heading">
+            <p class="eyebrow">Información</p>
+            <h2>Datos del movimiento</h2>
+          </div>
+
+          <div class="fields-grid">
+            <ion-item lines="none">
+              <ion-label position="stacked">Persona</ion-label>
+
+              <ion-select [(ngModel)]="memberId">
+                @for (member of catalogs()!.members; track member.id) {
+                  <ion-select-option [value]="member.id">
+                    {{ member.displayName }}
+                  </ion-select-option>
+                }
+              </ion-select>
+            </ion-item>
+
+            <ion-item lines="none">
+              <ion-label position="stacked">Cuenta</ion-label>
+
+              <ion-select [(ngModel)]="accountId">
+                @for (account of catalogs()!.accounts; track account.id) {
+                  <ion-select-option [value]="account.id">
+                    {{ account.name }}
+                  </ion-select-option>
+                }
+              </ion-select>
+            </ion-item>
+
+            <ion-item lines="none" class="full-field">
+              <ion-label position="stacked">Categoría</ion-label>
+
+              <ion-select [(ngModel)]="categoryId">
+                <ion-select-option value="">
+                  Sin categoría
+                </ion-select-option>
+
+                @for (category of catalogs()!.categories; track category.id) {
+                  <ion-select-option [value]="category.id">
+                    {{ category.name }}
+                  </ion-select-option>
+                }
+              </ion-select>
+            </ion-item>
+
+            <ion-item lines="none" class="full-field amount-field">
+              <ion-label position="stacked">Valor</ion-label>
+
+              <div class="amount-input">
+                <span>$</span>
+
+                <ion-input
+                  type="number"
+                  inputmode="numeric"
+                  placeholder="0"
+                  [(ngModel)]="amount"
+                >
+                </ion-input>
+              </div>
+            </ion-item>
+
+            <ion-item lines="none" class="full-field">
+              <ion-label position="stacked">Descripción</ion-label>
+
+              <ion-input
+                type="text"
+                placeholder="Ej. Mercado, gasolina, reembolso..."
+                [(ngModel)]="description"
+              >
+              </ion-input>
+            </ion-item>
+          </div>
+        </div>
+
+        @if (error()) {
+          <div class="form-message error-message">
+            <span>⚠️</span>
+            <p>{{ error() }}</p>
+          </div>
         }
-      </ion-select>
-    </ion-item>
 
-    <ion-item>
-      <ion-label position="stacked">Cuenta</ion-label>
-      <ion-select [(ngModel)]="accountId">
-        @for (account of catalogs()!.accounts; track account.id) {
-          <ion-select-option [value]="account.id">
-            {{ account.name }}
-          </ion-select-option>
-        }
-      </ion-select>
-    </ion-item>
-
-    <ion-item>
-      <ion-label position="stacked">Categoría</ion-label>
-      <ion-select [(ngModel)]="categoryId">
-        <ion-select-option value="">
-          Sin categoría
-        </ion-select-option>
-
-        @for (category of catalogs()!.categories; track category.id) {
-          <ion-select-option [value]="category.id">
-            {{ category.name }}
-          </ion-select-option>
-        }
-      </ion-select>
-    </ion-item>
-
-    <ion-item>
-      <ion-label position="stacked">Valor</ion-label>
-      <ion-input
-        type="number"
-        inputmode="numeric"
-        [(ngModel)]="amount">
-      </ion-input>
-    </ion-item>
-
-    <ion-item>
-      <ion-label position="stacked">Descripción</ion-label>
-      <ion-input
-        type="text"
-        [(ngModel)]="description">
-      </ion-input>
-    </ion-item>
-
-    <ion-button
-      expand="block"
-      class="ion-margin-top"
-      [disabled]="saving()"
-      (click)="save()">
-      {{
-        saving()
-          ? 'Guardando...' : editing
-          ? 'Guardar cambios' : 'Registrar movimiento'
-      }}
-    </ion-button>
-
-  }
-
+        <button
+          class="save-button"
+          type="button"
+          [disabled]="saving()"
+          (click)="save()"
+        >
+          @if (saving()) {
+            <span class="button-loader"></span>
+            Guardando...
+          } @else {
+            {{ editing ? 'Guardar cambios' : 'Registrar movimiento' }}
+          }
+        </button>
+      </section>
+    }
+  </div>
 </ion-content>

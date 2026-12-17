@@ -1,6 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
 import {
-  IonButton,
   IonContent,
   IonInput,
   IonItem,
@@ -23,7 +22,6 @@ import {
   styleUrls: ['./register-movement.component.scss'],
   imports: [
     FormsModule,
-    IonButton,
     IonContent,
     IonInput,
     IonItem,
@@ -60,6 +58,24 @@ export class RegisterMovementComponent {
     this.movementId = this.route.snapshot.queryParamMap.get('movementId') ?? '';
     this.editing = !!this.movementId;
     this.loadData();
+  }
+
+  goBack(): void {
+    this.router.navigate(['/tabs/movements']);
+  }
+
+  selectType(type: 'EXPENSE' | 'INCOME'): void {
+    this.type = type;
+  }
+
+  getPageTitle(): string {
+    return this.editing ? 'Editar movimiento' : 'Registrar movimiento';
+  }
+
+  getPageDescription(): string {
+    return this.editing
+      ? 'Actualiza la información del movimiento.'
+      : 'Agrega un nuevo ingreso o gasto a tus finanzas.';
   }
 
   private loadData(): void {
