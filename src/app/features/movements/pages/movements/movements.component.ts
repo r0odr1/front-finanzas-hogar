@@ -315,6 +315,21 @@ export class MovementsComponent {
     return labels[source];
   }
 
+  viewActivity(item: ActivityItem): void {
+    const id = item.kind === 'MOVEMENT'
+      ? item.movement.id
+      : item.income.id;
+
+    this.router.navigate(['/tabs/movements/detail'], {
+      queryParams: {
+        kind: item.kind,
+        id,
+        year: this.currentYear,
+        month: this.selectedMonth,
+      },
+    });
+  }
+
   editMovement(movement: Movement): void {
     this.router.navigate(['/tabs/register'], {
       queryParams: {

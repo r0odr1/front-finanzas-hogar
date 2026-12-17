@@ -1,0 +1,137 @@
+<ion-content>
+  <div class="detail-page">
+    <header class="detail-header">
+      <button class="back-button" type="button" (click)="goBack()">
+        ←
+      </button>
+
+      <div>
+        <p class="eyebrow">Actividad</p>
+        <h1>Detalle</h1>
+      </div>
+    </header>
+
+    @if (loading()) {
+      <div class="state-container">
+        <div class="loader"></div>
+        <h2>Cargando detalle</h2>
+      </div>
+    }
+
+    @if (!loading() && error()) {
+      <div class="state-container">
+        <div class="state-icon">⚠️</div>
+        <h2>No pudimos cargar el detalle</h2>
+        <p>{{ error() }}</p>
+
+        <button class="primary-button" type="button" (click)="goBack()">
+          Volver
+        </button>
+      </div>
+    }
+
+    @if (!loading() && !error() && detail(); as item) {
+      @if (item.kind === 'MOVEMENT') {
+        <section class="detail-card">
+          <div
+            class="detail-icon"
+            [class.income]="item.movement.type === 'INCOME'"
+          >
+            {{ item.movement.type === 'EXPENSE' ? '↓' : '↑' }}
+          </div>
+
+          <p class="type-label">
+            {{ item.movement.type === 'EXPENSE' ? 'Gasto' : 'Ingreso' }}
+          </p>
+
+          <h2>{{ item.movement.description }}</h2>
+
+          <strong
+            class="main-amount"
+            [class.income]="item.movement.type === 'INCOME'"
+          >
+            {{ item.movement.type === 'EXPENSE' ? '-' : '+' }}{{ formatCurrency(item.movement.amount) }}
+          </strong>
+
+          <div class="detail-grid">
+            <div class="detail-row">
+              <span>Persona</span>
+              <strong>{{ item.movement.member.displayName }}</strong>
+            </div>
+
+            <div class="detail-row">
+              <span>Cuenta</span>
+              <strong>{{ item.movement.account.name }}</strong>
+            </div>
+
+            <div class="detail-row">
+              <span>Categoría</span>
+              <strong>{{ item.movement.category?.name ?? 'Sin categoría' }}</strong>
+            </div>
+
+            <div class="detail-row">
+              <span>Origen</span>
+              <strong>{{ getSourceLabel(item.movement.source) }}</strong>
+            </div>
+
+            <div class="detail-row full-row">
+              <span>Fecha</span>
+              <strong>{{ formatDate(item.movement.occurredAt) }}</strong>
+            </div>
+          </div>
+
+          <button
+            class="primary-button edit-button"
+            type="button"
+            (click)="editMovement(item.movement)"
+          >
+            Editar movimiento
+          </button>
+        </section>
+      }
+
+      @if (item.kind === 'MONTHLY_INCOME') {
+        <section class="detail-card">
+          <div class="detail-icon income">
+            ↑
+          </div>
+
+          <p class="type-label income-label">Ingreso base</p>
+
+          <h2>Ingreso mensual</h2>
+
+          <strong class="main-amount income">
+            +{{ formatCurrency(item.income.amount) }}
+          </strong>
+
+          <div class="detail-grid">
+            <div class="detail-row">
+              <span>Persona</span>
+              <strong>{{ item.income.member.displayName }}</strong>
+            </div>
+
+            <div class="detail-row">
+              <span>Cuenta</span>
+              <strong>{{ item.income.account.name }}</strong>
+            </div>
+
+            <div class="detail-row">
+              <span>Tipo</span>
+              <strong>Ingreso mensual</strong>
+            </div>
+
+            <div class="detail-row">
+              <span>Origen</span>
+              <strong>{{ getSourceLabel(item.income.source) }}</strong>
+            </div>
+
+            <div class="detail-row full-row">
+              <span>Fecha</span>
+              <strong>{{ formatDate(item.income.occurredAt) }}</strong>
+            </div>
+          </div>
+        </section>
+      }
+    }
+  </div>
+</ion-content>

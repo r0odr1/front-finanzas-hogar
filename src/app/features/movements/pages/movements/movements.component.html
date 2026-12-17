@@ -165,7 +165,7 @@
       <section class="movement-list">
         @for (item of getActivityItems(); track item.kind === 'MOVEMENT' ? item.movement.id : item.income.id) {
           @if (item.kind === 'MONTHLY_INCOME') {
-            <article class="movement-card monthly-income-card">
+            <article class="movement-card monthly-income-card clickable-card" (click)="viewActivity(item)">
               <div class="movement-icon income">
                 ↑
               </div>
@@ -207,7 +207,7 @@
           }
 
           @if (item.kind === 'MOVEMENT') {
-            <article class="movement-card">
+            <article class="movement-card clickable-card" (click)="viewActivity(item)">
               <div
                 class="movement-icon"
                 [class.income]="item.movement.type === 'INCOME'"
@@ -255,7 +255,7 @@
                   <button
                     class="edit-button"
                     type="button"
-                    (click)="editMovement(item.movement)"
+                    (click)="$event.stopPropagation(); editMovement(item.movement)"
                   >
                     Editar
                   </button>
@@ -263,7 +263,7 @@
                   <button
                     class="delete-button"
                     type="button"
-                    (click)="confirmDelete(item.movement)"
+                    (click)="$event.stopPropagation(); confirmDelete(item.movement)"
                   >
                     Eliminar
                   </button>

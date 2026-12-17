@@ -21,6 +21,12 @@ export const routes: Routes = [
             .then((m) => m.MovementsComponent),
       },
       {
+        path: 'movements/detail',
+        loadComponent: () =>
+          import('../features/movements/pages/movement-detail/movement-detail.component')
+            .then((m) => m.MovementDetailComponent),
+      },
+      {
         path: 'register',
         loadComponent: () =>
           import('../features/movements/pages/register-movement/register-movement.component')

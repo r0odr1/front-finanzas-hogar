@@ -495,3 +495,21 @@ ion-content {
   background: #e9f9f2;
   color: #16875d;
 }
+
+.clickable-card {
+  cursor: pointer;
+  transition:
+    transform 150ms ease,
+    box-shadow 150ms ease,
+    border-color 150ms ease;
+
+  &:hover {
+    border-color: #dce1eb;
+    box-shadow: 0 8px 24px rgb(25 36 58 / 6%);
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: scale(0.995);
+  }
+}
