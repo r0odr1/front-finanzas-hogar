@@ -55,6 +55,7 @@ export class MovementsComponent {
   filtersOpen = signal(false);
 
   catalogs = signal<MovementCatalogsResponse | null>(null);
+  availableMembers = signal<{ id: string; displayName: string }[]>([]);
 
   readonly months = [
     { value: 1, name: 'Enero' },
@@ -150,6 +151,23 @@ export class MovementsComponent {
     }).subscribe({
       next: ({ movements, monthlyIncomes }) => {
         this.movements.set(movements.movements);
+
+        if (!this.selectedMemberId) {
+          const membersMap = new Map<string, { id: string; displayName: string }>();
+
+          movements.movements.forEach((movement) => {
+            membersMap.set(movement.member.id, {
+              id: movement.member.id,
+              displayName: movement.member.displayName,
+            });
+          });
+
+          this.availableMembers.set(
+            Array.from(membersMap.values()).sort((a, b) =>
+              a.displayName.localeCompare(b.displayName),
+            ),
+          );
+        }
 
         const filteredMonthlyIncomes = monthlyIncomes.incomes.filter((income) => {
           if (this.selectedType === 'EXPENSE') {
@@ -328,6 +346,12 @@ export class MovementsComponent {
         month: this.selectedMonth,
       },
     });
+  }
+
+  isOwnMovement(movement: Movement): boolean {
+    const currentMemberId = this.catalogs()?.members[0]?.id;
+
+    return !!currentMemberId && movement.member.id === currentMemberId;
   }
 
   editMovement(movement: Movement): void {

@@ -160,7 +160,7 @@ export class MonthlyIncomesComponent {
     }
 
     if (!this.memberId) {
-      this.error.set('Debes seleccionar una persona.');
+      this.error.set('No fue posible identificar al usuario.');
       return;
     }
 

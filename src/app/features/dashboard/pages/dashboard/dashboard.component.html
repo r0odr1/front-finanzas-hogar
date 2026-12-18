@@ -36,13 +36,13 @@
         </div>
 
         <div class="profile-badge">
-          RH
+          {{ getProfileInitials() }}
         </div>
       </header>
 
       <section class="balance-card">
         <div class="balance-heading">
-          <span>Saldo disponible</span>
+          <span>Mi Saldo disponible</span>
           <span class="balance-status">
             {{ formatPercentage(summary()?.usagePercentage ?? 0) }}% usado
           </span>
@@ -134,7 +134,13 @@
                 </div>
 
                 <div class="member-name">
-                  <strong>{{ member.displayName }}</strong>
+                  <strong>
+                    {{ member.displayName }}
+                    @if (member.isCurrentUser) {
+                      <small>(Tú)</small>
+                    }
+                  </strong>
+
                   <span>Balance mensual</span>
                 </div>
 
@@ -160,6 +166,54 @@
             </article>
           }
         </div>
+
+        <article class="member-card household-total-card">
+          <div class="member-header">
+            <div class="member-avatar">
+              🏠
+            </div>
+
+            <div class="member-name">
+              <strong>Total hogar</strong>
+              <span>Balance conjunto</span>
+            </div>
+
+            <strong
+              class="member-balance"
+              [class.negative]="(summary()?.householdSummary?.balance?.total ?? 0) < 0"
+            >
+              {{
+                formatCurrency(
+                  summary()?.householdSummary?.balance?.total ?? 0
+                )
+              }}
+            </strong>
+          </div>
+
+          <div class="member-stats">
+            <div>
+              <span>Ingresos</span>
+              <strong>
+                {{
+                  formatCurrency(
+                    summary()?.householdSummary?.income?.total ?? 0
+                  )
+                }}
+              </strong>
+            </div>
+
+            <div>
+              <span>Gastos</span>
+              <strong>
+                {{
+                  formatCurrency(
+                    summary()?.householdSummary?.expenses?.total ?? 0
+                  )
+                }}
+              </strong>
+            </div>
+          </div>
+        </article>
       </section>
 
       <section class="section categories-section">

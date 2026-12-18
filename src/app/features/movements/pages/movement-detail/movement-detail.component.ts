@@ -32,6 +32,7 @@ export class MovementDetailComponent {
   detail = signal<DetailItem | null>(null);
   loading = signal(true);
   error = signal('');
+  currentMemberId = '';
 
   private readonly kind = this.route.snapshot.queryParamMap.get('kind');
   private readonly itemId = this.route.snapshot.queryParamMap.get('id');
@@ -78,6 +79,7 @@ export class MovementDetailComponent {
             this.year,
             this.month,
           ),
+          catalogs: this.movementService.getCatalogs(household.id),
         }).subscribe({
           next: ({ movements, monthlyIncomes }) => {
             if (this.kind === 'MOVEMENT') {
@@ -133,6 +135,10 @@ export class MovementDetailComponent {
 
   goBack(): void {
     this.router.navigate(['/tabs/movements']);
+  }
+
+  isOwnMovement(movement: Movement): boolean {
+    return movement.member.id === this.currentMemberId;
   }
 
   editMovement(movement: Movement): void {

@@ -80,13 +80,15 @@
             </div>
           </div>
 
-          <button
-            class="primary-button edit-button"
-            type="button"
-            (click)="editMovement(item.movement)"
-          >
-            Editar movimiento
-          </button>
+          @if (isOwnMovement(item.movement)) {
+            <button
+              class="primary-button edit-button"
+              type="button"
+              (click)="editMovement(item.movement)"
+            >
+              Editar movimiento
+            </button>
+          }
         </section>
       }
 

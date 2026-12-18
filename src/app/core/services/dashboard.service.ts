@@ -8,26 +8,37 @@ export interface MonthlySummary {
     id: string;
     name: string;
   };
+
   period: {
     year: number;
     month: number;
   };
+
+  currentMember: {
+    id: string;
+    displayName: string;
+  };
+
   income: {
     base: number;
     extra: number;
     total: number;
   };
+
   expenses: {
     total: number;
   };
+
   balance: {
     total: number;
   };
+
   usagePercentage: number;
 
   members: {
     id: string;
     displayName: string;
+    isCurrentUser: boolean;
     income: {
       base: number;
       extra: number;
@@ -40,6 +51,18 @@ export interface MonthlySummary {
       total: number;
     };
   }[];
+
+  householdSummary: {
+    income: {
+      total: number;
+    };
+    expenses: {
+      total: number;
+    };
+    balance: {
+      total: number;
+    };
+  };
 
   topCategories: {
     id: string;

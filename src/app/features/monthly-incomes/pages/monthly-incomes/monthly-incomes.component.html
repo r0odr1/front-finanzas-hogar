@@ -27,18 +27,6 @@
     </ion-item>
 
     <ion-item>
-      <ion-label position="stacked">Persona</ion-label>
-
-      <ion-select [(ngModel)]="memberId">
-        @for (member of catalogs()!.members; track member.id) {
-          <ion-select-option [value]="member.id">
-            {{ member.displayName }}
-          </ion-select-option>
-        }
-      </ion-select>
-    </ion-item>
-
-    <ion-item>
       <ion-label position="stacked">Cuenta</ion-label>
 
       <ion-select [(ngModel)]="accountId">

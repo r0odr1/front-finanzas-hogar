@@ -109,4 +109,15 @@ export class DashboardComponent implements OnInit {
 
     return Math.min((total / expenses) * 100, 100);
   }
+
+  getProfileInitials(): string {
+    const name = this.summary()?.currentMember.displayName ?? '';
+
+    return name
+      .split(' ')
+      .filter(Boolean)
+      .map((part) => part.charAt(0).toUpperCase())
+      .slice(0, 2)
+      .join('');
+  }
 }

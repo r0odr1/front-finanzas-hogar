@@ -57,7 +57,7 @@
             <ion-select [(ngModel)]="selectedMemberId">
               <ion-select-option value="">Todas</ion-select-option>
 
-              @for (member of catalogs()!.members; track member.id) {
+              @for (member of availableMembers(); track member.id) {
                 <ion-select-option [value]="member.id">
                   {{ member.displayName }}
                 </ion-select-option>
@@ -251,23 +251,25 @@
                   </span>
                 </div>
 
-                <div class="movement-actions">
-                  <button
-                    class="edit-button"
-                    type="button"
-                    (click)="$event.stopPropagation(); editMovement(item.movement)"
-                  >
-                    Editar
-                  </button>
+                @if (isOwnMovement(item.movement)) {
+                  <div class="movement-actions">
+                    <button
+                      class="edit-button"
+                      type="button"
+                      (click)="$event.stopPropagation(); editMovement(item.movement)"
+                    >
+                      Editar
+                    </button>
 
-                  <button
-                    class="delete-button"
-                    type="button"
-                    (click)="$event.stopPropagation(); confirmDelete(item.movement)"
-                  >
-                    Eliminar
-                  </button>
-                </div>
+                    <button
+                      class="delete-button"
+                      type="button"
+                      (click)="$event.stopPropagation(); confirmDelete(item.movement)"
+                    >
+                      Eliminar
+                    </button>
+                  </div>
+                }
               </div>
             </article>
           }
