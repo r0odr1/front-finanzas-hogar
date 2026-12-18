@@ -1,5 +1,6 @@
 :host {
   display: block;
+  height: 100%;
 }
 
 ion-content {
@@ -31,17 +32,26 @@ ion-content {
   }
 }
 
-.brand-icon {
-  display: grid;
-  width: 58px;
-  height: 58px;
+.brand-logo {
+  width: 220px;
   margin-bottom: 24px;
-  place-items: center;
-  border-radius: 18px;
-  background: var(--app-primary);
-  color: var(--app-primary-contrast);
-  font-size: 25px;
-  font-weight: 750;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+:host-context(.ion-palette-dark) .brand-logo {
+  width: fit-content;
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: #ffffff;
+
+  img {
+    width: 170px;
+  }
 }
 
 .eyebrow {
@@ -63,7 +73,7 @@ ion-content {
 
 .login-card {
   padding: 28px;
-  border: 1px solid #e5e9f0;
+  border: 1px solid var(--app-border-card);
   border-radius: 26px;
   background: var(--app-surface);
   box-shadow: 0 18px 50px rgb(25 36 58 / 7%);
@@ -176,50 +186,70 @@ ion-content {
   .login-page {
     display: flex;
     min-height: 100%;
+    box-sizing: border-box;
     flex-direction: column;
     justify-content: center;
-    gap: 20px;
-    padding: 24px 18px;
+    gap: 12px;
+    max-width: 420px;
+    padding:
+      calc(20px + env(safe-area-inset-top))
+      16px
+      calc(20px + env(safe-area-inset-bottom));
   }
 
   .brand-section {
     width: 100%;
-    max-width: 420px;
     margin: 0 auto;
+    text-align: center;
 
     h1 {
-      max-width: 340px;
-      margin: 8px 0 10px;
-      font-size: 30px;
+      max-width: 360px;
+      margin: 8px auto 8px;
+      font-size: 28px;
       line-height: 1.08;
       letter-spacing: -1px;
     }
   }
 
-  .brand-icon {
-    width: 48px;
-    height: 48px;
-    margin-bottom: 14px;
-    border-radius: 14px;
-    font-size: 21px;
+  .brand-logo {
+    width: 150px;
+    margin: 0 auto 12px;
+  }
+
+  :host-context(.ion-palette-dark) .brand-logo {
+    width: fit-content;
+    margin: 0 auto 12px;
+    padding: 7px 11px;
+    border-radius: 13px;
+    background: #ffffff;
+
+    img {
+      width: 132px;
+    }
   }
 
   .brand-description {
     max-width: 350px;
+    margin: 0 auto;
     font-size: 13px;
-    line-height: 1.5;
+    line-height: 1.45;
+  }
+
+  .eyebrow {
+    margin: 0;
   }
 
   .login-card {
     width: 100%;
-    max-width: 420px;
+    box-sizing: border-box;
     margin: 0 auto;
-    padding: 20px;
+    padding: 18px;
     border-radius: 20px;
+    box-shadow: 0 14px 36px rgb(25 36 58 / 8%);
   }
 
   .login-heading {
-    margin-bottom: 16px;
+    margin-bottom: 14px;
 
     h2 {
       font-size: 22px;
@@ -246,14 +276,69 @@ ion-content {
 
 @media (max-width: 480px) {
   .login-page {
-    padding: 20px 14px;
+    padding:
+      calc(12px + env(safe-area-inset-top))
+      12px
+      calc(12px + env(safe-area-inset-bottom));
   }
-
+  
   .brand-section h1 {
-    font-size: 28px;
+    max-width: 300px;
+    font-size: 24px;
   }
 
   .login-card {
-    padding: 18px;
+    padding: 16px;
+  }
+
+  .brand-logo {
+    width: 138px;
+  }
+
+  :host-context(.ion-palette-dark) .brand-logo {
+    margin: 0 auto 10px;
+
+    img {
+      width: 116px;
+    }
+  }
+}
+
+@media (max-width: 480px) and (max-height: 700px) {
+  .login-page {
+    justify-content: flex-start;
+    gap: 8px;
+  }
+
+  .brand-logo,
+  :host-context(.ion-palette-dark) .brand-logo {
+    width: 118px;
+    margin-bottom: 6px;
+  }
+
+  :host-context(.ion-palette-dark) .brand-logo img {
+    width: 104px;
+  }
+
+  .brand-description {
+    display: none;
+  }
+
+  .brand-section h1 {
+    margin: 5px auto 0;
+    font-size: 21px;
+  }
+
+  .login-heading {
+    margin-bottom: 10px;
+  }
+
+  .fields ion-item {
+    --min-height: 54px;
+  }
+
+  .login-button {
+    min-height: 44px;
+    margin-top: 12px;
   }
 }
