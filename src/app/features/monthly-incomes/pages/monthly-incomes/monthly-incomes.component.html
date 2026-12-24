@@ -1,129 +1,236 @@
-<ion-content class="ion-padding">
-
-  <h1>Ingresos mensuales</h1>
-
-  @if (error()) {
-    <p>{{ error() }}</p>
-  }
-
-  @if (success()) {
-    <p>{{ success() }}</p>
-  }
-
-  @if (catalogs()) {
-
-    <ion-item>
-      <ion-label position="stacked">Mes</ion-label>
-
-      <ion-select
-        [(ngModel)]="selectedMonth"
-        (ionChange)="onMonthChange()">
-        @for (month of months; track month.value) {
-          <ion-select-option [value]="month.value">
-            {{ month.name }}
-          </ion-select-option>
-        }
-      </ion-select>
-    </ion-item>
-
-    <ion-item>
-      <ion-label position="stacked">Cuenta</ion-label>
-
-      <ion-select [(ngModel)]="accountId" [disabled]="editing">
-        @for (account of catalogs()!.accounts; track account.id) {
-          <ion-select-option [value]="account.id">
-            {{ account.name }}
-          </ion-select-option>
-        }
-      </ion-select>
-    </ion-item>
-
-    <ion-item>
-      <ion-label position="stacked">Valor mensual</ion-label>
-
-      <ion-input
-        type="number"
-        inputmode="numeric"
-        [(ngModel)]="amount">
-      </ion-input>
-    </ion-item>
-
-    <ion-button
-      expand="block"
-      class="ion-margin-top"
-      [disabled]="saving()"
-      (click)="save()">
-      @if (saving()) {
-        Guardando...
-      } @else {
-        {{ editing ? 'Guardar cambios' : 'Guardar ingreso mensual' }}
-      }
-    </ion-button>
-
-    @if (editing) {
-      <ion-button
-        expand="block"
-        fill="outline"
-        class="ion-margin-top"
-        [disabled]="saving()"
-        (click)="cancelEdit()"
+<ion-content>
+  <div
+    class="monthly-incomes-page"
+    [class.centya-loading-page]="loading() && !catalogs()"
+  >
+    <header class="page-header">
+      <button
+        class="back-button"
+        type="button"
+        aria-label="Volver"
+        (click)="goBack()"
       >
-        Cancelar edición
-      </ion-button>
-    }
+        ←
+      </button>
 
-  }
-
-  @if (loading()) {
-    <div class="centya-loading-inline">
-      <app-centya-loader
-        title="Cargando ingresos"
-        description="Estamos consultando tus ingresos mensuales."
-      />
-    </div>
-  }
-
-  @if (!loading()) {
-
-    <h2>
-      Total:
-      {{ formatCurrency(total()) }}
-    </h2>
-
-    @if (incomes().length === 0) {
-      <p>No hay ingresos mensuales registrados para este mes.</p>
-    }
-
-    @for (income of incomes(); track income.id) {
       <div>
-
-        <h3>
-          {{ income.member.displayName }}
-        </h3>
-
-        <p>
-          Cuenta:
-          {{ income.account.name }}
+        <p class="eyebrow">Finanzas del hogar</p>
+        <h1>Ingresos mensuales</h1>
+        <p class="page-description">
+          Administra tus ingresos base del mes.
         </p>
+      </div>
+    </header>
 
-        <p>
-          Valor:
-          {{ formatCurrency(income.amount) }}
-        </p>
+    @if (catalogs(); as data) {
+      <section class="period-card">
+        <ion-item lines="none">
+          <ion-select
+            label="Periodo"
+            labelPlacement="stacked"
+            toggleIcon="chevron-down"
+            [(ngModel)]="selectedMonth"
+            [disabled]="loading() || saving()"
+            (ionChange)="onMonthChange()"
+          >
+            @for (month of months; track month.value) {
+              <ion-select-option [value]="month.value">
+                {{ month.name }} {{ currentYear }}
+              </ion-select-option>
+            }
+          </ion-select>
+        </ion-item>
+      </section>
 
-        <ion-button
-          fill="outline"
-          size="small"
-          (click)="editIncome(income)"
-        >
-          Editar
-        </ion-button>
+      @if (!loading() && !loadFailed()) {
+        <section class="summary-card">
+          <span class="summary-label">
+            Mis ingresos mensuales
+          </span>
 
-        <hr />
+          <strong class="summary-value">
+            {{ formatCurrency(total()) }}
+          </strong>
 
+          <span class="summary-period">
+            {{ getSelectedMonthName() }} {{ currentYear }}
+          </span>
+        </section>
+      }
+    }
+
+    @if (error()) {
+      <div class="feedback-message error-message" role="alert">
+        <p>{{ error() }}</p>
+
+        @if (loadFailed()) {
+          <button type="button" (click)="retryLoad()">
+            Reintentar
+          </button>
+        }
       </div>
     }
 
-  }
+    @if (success()) {
+      <div class="feedback-message success-message" role="status">
+        <p>{{ success() }}</p>
+      </div>
+    }
 
+    @if (loading()) {
+      <div
+        [class.centya-loading-state]="!catalogs()"
+        [class.centya-loading-inline]="!!catalogs()"
+      >
+        <app-centya-loader
+          title="Cargando ingresos"
+          description="Estamos consultando tus ingresos mensuales."
+        />
+      </div>
+    }
+
+    @if (catalogs(); as data) {
+      @if (!loading() && !loadFailed()) {
+        <section class="form-card">
+          <div class="section-heading">
+            <p class="eyebrow">
+              {{ editing ? 'Edición' : 'Nuevo ingreso' }}
+            </p>
+
+            <h2>
+              {{
+                editing
+                  ? 'Editar ingreso mensual'
+                  : 'Registrar ingreso mensual'
+              }}
+            </h2>
+          </div>
+
+          <div class="fields-grid">
+            <ion-item lines="none">
+              <ion-select
+                label="Cuenta"
+                labelPlacement="stacked"
+                toggleIcon="chevron-down"
+                [(ngModel)]="accountId"
+                [disabled]="editing || saving()"
+              >
+                @for (account of data.accounts; track account.id) {
+                  <ion-select-option [value]="account.id">
+                    {{ account.name }}
+                  </ion-select-option>
+                }
+              </ion-select>
+            </ion-item>
+
+            <ion-item lines="none">
+              <ion-input
+                label="Valor mensual"
+                labelPlacement="stacked"
+                type="number"
+                inputmode="numeric"
+                placeholder="0"
+                [(ngModel)]="amount"
+                [disabled]="saving()"
+              />
+            </ion-item>
+          </div>
+
+          <div class="form-actions" [class.editing]="editing">
+            @if (editing) {
+              <button
+                class="secondary-button"
+                type="button"
+                [disabled]="saving()"
+                (click)="cancelEdit()"
+              >
+                Cancelar
+              </button>
+            }
+
+            <button
+              class="primary-button"
+              type="button"
+              [disabled]="saving()"
+              (click)="save()"
+            >
+              @if (saving()) {
+                <span class="button-loader"></span>
+                Guardando...
+              } @else {
+                {{
+                  editing
+                    ? 'Guardar cambios'
+                    : 'Guardar ingreso mensual'
+                }}
+              }
+            </button>
+          </div>
+        </section>
+
+        <section class="incomes-section">
+          <div class="list-heading">
+            <div>
+              <p class="eyebrow">Detalle</p>
+              <h2>Ingresos registrados</h2>
+            </div>
+
+            <span class="income-count">
+              {{ incomes().length }}
+            </span>
+          </div>
+
+          @if (incomes().length === 0) {
+            <div class="empty-card">
+              <span class="empty-icon">↑</span>
+              <h3>Sin ingresos registrados</h3>
+              <p>
+                Aún no tienes ingresos base registrados para este mes.
+              </p>
+            </div>
+          }
+
+          <div class="income-list">
+            @for (income of incomes(); track income.id) {
+              <article
+                class="income-card"
+                [class.active-edit]="editingIncomeId === income.id"
+              >
+                <div class="income-main">
+                  <div class="income-icon">↑</div>
+
+                  <div class="income-content">
+                    <strong>{{ income.account.name }}</strong>
+
+                    <small>
+                      {{ income.member.displayName }} · Ingreso base
+                    </small>
+                  </div>
+
+                  <strong class="income-amount">
+                    {{ formatCurrency(income.amount) }}
+                  </strong>
+                </div>
+
+                <div class="income-actions">
+                  <button
+                    class="edit-button"
+                    type="button"
+                    [disabled]="saving() || editingIncomeId === income.id"
+                    (click)="editIncome(income)"
+                  >
+                    {{
+                      editingIncomeId === income.id
+                        ? 'Editando'
+                        : 'Editar'
+                    }}
+                  </button>
+                </div>
+              </article>
+            }
+          </div>
+        </section>
+      }
+    }
+  </div>
 </ion-content>

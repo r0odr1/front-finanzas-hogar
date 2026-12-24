@@ -1,11 +1,10 @@
 import { Component, inject, signal } from '@angular/core';
+import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import {
-  IonButton,
   IonContent,
   IonInput,
   IonItem,
-  IonLabel,
   IonSelect,
   IonSelectOption,
 } from '@ionic/angular';
@@ -20,11 +19,9 @@ import { CentyaLoaderComponent } from '../../../../shared/components/centya-load
   styleUrls: ['./monthly-incomes.component.scss'],
   imports: [
     FormsModule,
-    IonButton,
     IonContent,
     IonInput,
     IonItem,
-    IonLabel,
     IonSelect,
     IonSelectOption,
     CentyaLoaderComponent,
@@ -34,6 +31,9 @@ export class MonthlyIncomesComponent {
   private readonly householdService = inject(HouseholdService);
   private readonly movementService = inject(MovementService);
   private readonly monthlyIncomeService = inject(MonthlyIncomeService);
+  private readonly router = inject(Router);
+
+  loadFailed = signal(false);
 
   catalogs = signal<MovementCatalogsResponse | null>(null);
   incomes = signal<MonthlyIncome[]>([]);
@@ -79,6 +79,11 @@ export class MonthlyIncomesComponent {
     this.loading.set(true);
     this.error.set('');
     this.success.set('');
+    this.loadFailed.set(false);
+    this.catalogs.set(null);
+    this.incomes.set([]);
+    this.total.set(0);
+    this.householdId = '';
 
     this.householdService.getHouseholds().subscribe({
       next: (response) => {
@@ -87,6 +92,7 @@ export class MonthlyIncomesComponent {
         if (!household) {
           this.error.set('No tienes un hogar configurado.');
           this.loading.set(false);
+          this.loadFailed.set(true);
           return;
         }
 
@@ -96,20 +102,14 @@ export class MonthlyIncomesComponent {
           next: (catalogs) => {
             this.catalogs.set(catalogs);
 
-            if (catalogs.members.length > 0) {
-              this.memberId = catalogs.members[0].id;
-            }
-
-            if (catalogs.accounts.length > 0) {
-              this.accountId = catalogs.accounts[0].id;
-            }
-
+            this.cancelEdit();
             this.loadMonthlyIncomes();
           },
           error: (error) => {
             console.error('Error consultando catálogos:', error);
             this.error.set('No fue posible cargar los datos.');
             this.loading.set(false);
+            this.loadFailed.set(true);
           },
         });
       },
@@ -117,6 +117,7 @@ export class MonthlyIncomesComponent {
         console.error('Error consultando hogar:', error);
         this.error.set('No fue posible consultar el hogar.');
         this.loading.set(false);
+        this.loadFailed.set(true);
       },
     });
   }
@@ -126,6 +127,7 @@ export class MonthlyIncomesComponent {
       return;
     }
 
+    this.loadFailed.set(false);
     this.loading.set(true);
     this.error.set('');
 
@@ -140,19 +142,27 @@ export class MonthlyIncomesComponent {
           this.incomes.set(response.incomes);
           this.total.set(response.total);
           this.loading.set(false);
+          this.loadFailed.set(false);
         },
         error: (error) => {
-          console.error('Error consultando ingresos mensuales:', error);
-          this.error.set('No fue posible consultar los ingresos mensuales.');
+          console.error('Error consultando ingresos mensuales:', error, );
+
+          this.error.set('No fue posible consultar los ingresos mensuales.', );
+
+          this.loadFailed.set(true);
           this.loading.set(false);
         },
       });
   }
 
   save(): void {
+    if (this.loading() || this.saving() || this.loadFailed()) {
+      return;
+    }
+    
     this.error.set('');
     this.success.set('');
-
+    
     if (!this.householdId) {
       this.error.set('No se encontró el hogar.');
       return;
@@ -210,10 +220,8 @@ export class MonthlyIncomesComponent {
   }
 
   onMonthChange(): void {
-    this.editingIncomeId = '';
-    this.editing = false;
-    this.amount = null;
-
+    this.cancelEdit();
+    this.success.set('');
     this.loadMonthlyIncomes();
   }
 
@@ -246,5 +254,23 @@ export class MonthlyIncomesComponent {
       currency: 'COP',
       maximumFractionDigits: 0,
     }).format(value);
+  }
+
+  goBack(): void {
+    this.router.navigate(['/tabs/more']);
+  }
+
+  getSelectedMonthName(): string {
+    return this.months.find(
+      (month) => month.value === this.selectedMonth,
+    )?.name ?? '';
+  }
+
+  retryLoad(): void {
+    if (this.catalogs()) {
+      this.loadMonthlyIncomes();
+    } else {
+      this.loadData();
+    }
   }
 }
