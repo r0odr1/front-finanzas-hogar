@@ -33,8 +33,12 @@
 
         <div class="filters-grid">
           <ion-item lines="none">
-            <ion-label position="stacked">Mes</ion-label>
-            <ion-select toggleIcon="chevron-down" [(ngModel)]="selectedMonth">
+            <ion-select
+              label="Mes"
+              labelPlacement="stacked"
+              toggleIcon="chevron-down"
+              [(ngModel)]="selectedMonth"
+            >
               @for (month of months; track month.value) {
                 <ion-select-option [value]="month.value">
                   {{ month.name }}
@@ -44,8 +48,12 @@
           </ion-item>
 
           <ion-item lines="none">
-            <ion-label position="stacked">Tipo</ion-label>
-            <ion-select toggleIcon="chevron-down" [(ngModel)]="selectedType">
+            <ion-select
+              label="Tipo"
+              labelPlacement="stacked"
+              toggleIcon="chevron-down"
+              [(ngModel)]="selectedType"
+            >
               <ion-select-option value="">Todos</ion-select-option>
               <ion-select-option value="EXPENSE">Gastos</ion-select-option>
               <ion-select-option value="INCOME">Ingresos</ion-select-option>
@@ -53,8 +61,12 @@
           </ion-item>
 
           <ion-item lines="none">
-            <ion-label position="stacked">Persona</ion-label>
-            <ion-select toggleIcon="chevron-down" [(ngModel)]="selectedMemberId">
+            <ion-select
+              label="Persona"
+              labelPlacement="stacked"
+              toggleIcon="chevron-down"
+              [(ngModel)]="selectedMemberId"
+            >
               <ion-select-option value="">Todas</ion-select-option>
 
               @for (member of availableMembers(); track member.id) {
@@ -66,8 +78,12 @@
           </ion-item>
 
           <ion-item lines="none">
-            <ion-label position="stacked">Cuenta</ion-label>
-            <ion-select toggleIcon="chevron-down" [(ngModel)]="selectedAccountId">
+            <ion-select
+              label="Cuenta"
+              labelPlacement="stacked"
+              toggleIcon="chevron-down"
+              [(ngModel)]="selectedAccountId"
+            >
               <ion-select-option value="">Todas</ion-select-option>
 
               @for (account of catalogs()!.accounts; track account.id) {
@@ -79,8 +95,12 @@
           </ion-item>
 
           <ion-item lines="none" class="category-filter">
-            <ion-label position="stacked">Categoría</ion-label>
-            <ion-select toggleIcon="chevron-down" [(ngModel)]="selectedCategoryId">
+            <ion-select
+              label="Categoría"
+              labelPlacement="stacked"
+              toggleIcon="chevron-down"
+              [(ngModel)]="selectedCategoryId"
+            >
               <ion-select-option value="">Todas</ion-select-option>
 
               @for (category of catalogs()!.categories; track category.id) {

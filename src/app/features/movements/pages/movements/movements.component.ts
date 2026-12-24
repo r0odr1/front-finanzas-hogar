@@ -6,7 +6,6 @@ import {
   AlertController,
   IonContent,
   IonItem,
-  IonLabel,
   IonSelect,
   IonSelectOption,
 } from '@ionic/angular';
@@ -34,7 +33,6 @@ type ActivityItem =
     FormsModule,
     IonContent,
     IonItem,
-    IonLabel,
     IonSelect,
     IonSelectOption,
   ],
