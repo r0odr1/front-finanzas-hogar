@@ -1,10 +1,11 @@
 <ion-content>
-  <div class="dashboard">
+  <div class="dashboard" [class.is-loading]="loading()">
     @if (loading()) {
       <div class="state-container">
-        <div class="loader"></div>
-        <h2>Cargando tus finanzas</h2>
-        <p>Estamos preparando el resumen del mes.</p>
+        <app-centya-loader
+          title="Cargando tus finanzas"
+          description="Estamos preparando el resumen del mes."
+        />
       </div>
     }
 

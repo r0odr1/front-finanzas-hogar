@@ -75,7 +75,12 @@
   }
 
   @if (loading()) {
-    <p>Cargando ingresos...</p>
+    <div class="centya-loading-inline">
+      <app-centya-loader
+        title="Cargando ingresos"
+        description="Estamos consultando tus ingresos mensuales."
+      />
+    </div>
   }
 
   @if (!loading()) {

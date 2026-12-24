@@ -403,15 +403,6 @@ ion-content {
   font-size: 38px;
 }
 
-.loader {
-  width: 38px;
-  height: 38px;
-  border: 4px solid #e3e7ef;
-  border-top-color: #526ee8;
-  border-radius: 50%;
-  animation: spin 700ms linear infinite;
-}
-
 .retry-button {
   margin-top: 18px;
   padding: 11px 18px;
@@ -448,5 +439,19 @@ ion-content {
 
   .balance-footer {
     gap: 10px;
+  }
+}
+
+.dashboard.is-loading {
+  display: grid;
+  min-height: 100%;
+  box-sizing: border-box;
+  place-items: center;
+  padding: 24px 18px;
+
+  .state-container {
+    width: 100%;
+    min-height: 0;
+    padding: 0;
   }
 }

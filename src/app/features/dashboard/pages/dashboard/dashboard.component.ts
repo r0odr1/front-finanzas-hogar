@@ -2,12 +2,13 @@ import { Component, inject, signal } from '@angular/core';
 import { IonContent } from '@ionic/angular';
 import { DashboardService, MonthlySummary } from '../../../../core/services/dashboard.service';
 import { HouseholdService } from '../../../../core/services/household.service';
+import { CentyaLoaderComponent } from '../../../../shared/components/centya-loader/centya-loader.component';
 
 @Component({
   selector: 'app-dashboard',
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.scss'],
-  imports: [IonContent],
+  imports: [IonContent, CentyaLoaderComponent],
 })
 export class DashboardComponent {
   private readonly householdService = inject(HouseholdService);

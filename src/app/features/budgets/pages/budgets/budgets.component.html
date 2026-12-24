@@ -1,5 +1,5 @@
 <ion-content>
-  <div class="budgets-page">
+  <div class="budgets-page" [class.centya-loading-page]="loading() && !catalogs()">
     <header class="page-header">
       <button class="back-button" type="button" (click)="goBack()">
         ←
@@ -15,9 +15,11 @@
     </header>
 
     @if (loading() && !catalogs()) {
-      <div class="state-container">
-        <div class="loader"></div>
-        <h2>Cargando presupuestos</h2>
+      <div class="centya-loading-state">
+        <app-centya-loader
+          title="Cargando presupuestos"
+          description="Estamos consultando tus presupuestos."
+        />
       </div>
     }
 

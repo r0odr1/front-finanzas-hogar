@@ -2,6 +2,21 @@
 
 Cada centavo cuenta.
 
+## [0.2.0] - 2026-12-24
+
+### Nuevas funcionalidades
+
+- Componente reutilizable Centya Loader.
+- Alcancía personalizada con animación de monedas.
+
+### Mejoras
+
+- Unificación de los indicadores de carga.
+- Mensajes de carga personalizados por pantalla.
+- Centrado responsive en dispositivos móviles y desktop.
+- Compatibilidad con modo claro y oscuro.
+- Soporte para preferencias de movimiento reducido.
+
 ## [0.1.0]
 
 ### Funcionalidades

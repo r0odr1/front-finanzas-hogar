@@ -1,5 +1,5 @@
 <ion-content>
-  <div class="detail-page">
+  <div class="detail-page" [class.centya-loading-page]="loading()">
     <header class="detail-header">
       <button class="back-button" type="button" (click)="goBack()">
         ←
@@ -12,9 +12,11 @@
     </header>
 
     @if (loading()) {
-      <div class="state-container">
-        <div class="loader"></div>
-        <h2>Cargando detalle</h2>
+      <div class="centya-loading-state">
+        <app-centya-loader
+          title="Cargando movimiento"
+          description="Estamos consultando los detalles."
+        />
       </div>
     }
 

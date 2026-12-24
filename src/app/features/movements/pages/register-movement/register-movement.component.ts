@@ -15,6 +15,7 @@ import {
   MovementCatalogsResponse,
   MovementService,
 } from '../../../../core/services/movement.service';
+import { CentyaLoaderComponent } from '../../../../shared/components/centya-loader/centya-loader.component';
 
 @Component({
   selector: 'app-register-movement',
@@ -28,6 +29,7 @@ import {
     IonLabel,
     IonSelect,
     IonSelectOption,
+    CentyaLoaderComponent,
   ],
 })
 export class RegisterMovementComponent {

@@ -1,5 +1,5 @@
 <ion-content>
-  <div class="movements-page">
+  <div class="movements-page" [class.centya-loading-page]="loading()">
     <header class="page-header">
       <div>
         <p class="eyebrow">Finanzas del hogar</p>
@@ -125,10 +125,11 @@
     }
 
     @if (loading()) {
-      <div class="state-container">
-        <div class="loader"></div>
-        <h2>Cargando movimientos</h2>
-        <p>Estamos consultando tus movimientos financieros.</p>
+      <div class="centya-loading-state">
+        <app-centya-loader
+          title="Cargando movimientos"
+          description="Estamos consultando tus movimientos financieros."
+        />
       </div>
     }
 

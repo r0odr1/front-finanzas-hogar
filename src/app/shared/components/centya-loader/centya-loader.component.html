@@ -1,0 +1,162 @@
+<div class="centya-loader" role="status" aria-live="polite">
+
+   <svg
+    class="loader-animation"
+    viewBox="0 0 140 135"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <!-- Sombra -->
+    <ellipse
+      class="pig-shadow"
+      cx="71"
+      cy="119"
+      rx="46"
+      ry="5"
+    />
+
+    <!-- Moneda -->
+    <g class="coin">
+      <circle
+        cx="68"
+        cy="19"
+        r="13"
+        fill="#e9b755"
+        stroke="#d1a04f"
+        stroke-width="2"
+      />
+
+      <circle
+        cx="68"
+        cy="19"
+        r="9"
+        fill="none"
+        stroke="#f8d987"
+        stroke-width="1.2"
+      />
+
+      <text
+        x="68"
+        y="24"
+        text-anchor="middle"
+        font-size="15"
+        font-weight="700"
+        fill="#805819"
+      >
+        $
+      </text>
+    </g>
+
+    <!-- Alcancía -->
+    <g class="piggy">
+
+      <!-- Cola -->
+      <path
+        class="pig-tail"
+        d="M30 79
+          C11 83 9 65 20 68
+          C26 71 18 77 14 72"
+      />
+
+      <!-- Patas -->
+      <rect
+        class="pig-accent"
+        x="42"
+        y="99"
+        width="15"
+        height="17"
+        rx="6"
+      />
+
+      <rect
+        class="pig-accent"
+        x="85"
+        y="99"
+        width="15"
+        height="17"
+        rx="6"
+      />
+
+      <!-- Oreja -->
+      <path
+        class="pig-accent"
+        d="M86 57 Q89 35 102 45 L112 63 Z"
+      />
+
+      <!-- Cuerpo redondeado -->
+      <ellipse
+        class="pig-body"
+        cx="72"
+        cy="80"
+        rx="45"
+        ry="33"
+      />
+
+      <path
+        class="pig-body"
+        d="M89 53 Q94 42 102 48 L106 61 Z"
+      />
+
+      <!-- Hocico -->
+      <rect
+        class="pig-snout"
+        x="108"
+        y="77"
+        width="24"
+        height="20"
+        rx="8"
+      />
+
+      <circle class="pig-detail" cx="119" cy="87" r="2" />
+      <circle class="pig-detail" cx="126" cy="87" r="2" />
+
+      <!-- Ojo -->
+      <circle
+        class="pig-detail"
+        cx="101"
+        cy="70"
+        r="3"
+      />
+
+      <!-- Mejilla -->
+      <circle
+        cx="98"
+        cy="80"
+        r="5"
+        fill="#eb819e"
+        opacity="0.55"
+      />
+
+      <!-- Ranura -->
+      <path
+        class="pig-slot"
+        d="M57 50 H79"
+      />
+
+      <!-- Identidad Centya -->
+      <text
+        class="pig-brand"
+        x="68"
+        y="94"
+        text-anchor="middle"
+        font-size="24"
+        font-weight="750"
+      >
+        C
+      </text>
+    </g>
+  </svg>
+
+  <div class="loader-content">
+    <h2>{{ title() }}</h2>
+    <p>{{ description() }}</p>
+  </div>
+
+  <div class="loading-dots" aria-hidden="true">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+</div>

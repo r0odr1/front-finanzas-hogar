@@ -13,6 +13,7 @@ import {
   Category,
   CategoryService,
 } from '../../../../core/services/category.service';
+import { CentyaLoaderComponent } from '../../../../shared/components/centya-loader/centya-loader.component';
 
 @Component({
   selector: 'app-categories',
@@ -24,6 +25,7 @@ import {
     IonInput,
     IonItem,
     IonLabel,
+    CentyaLoaderComponent
   ],
 })
 export class CategoriesComponent {

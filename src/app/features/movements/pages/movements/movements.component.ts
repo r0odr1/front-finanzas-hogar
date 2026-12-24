@@ -12,6 +12,7 @@ import {
 import { HouseholdService } from '../../../../core/services/household.service';
 import { Movement, MovementCatalogsResponse, MovementService } from '../../../../core/services/movement.service';
 import { MonthlyIncome, MonthlyIncomeEntry, MonthlyIncomeService } from '../../../../core/services/monthly-income.service';
+import { CentyaLoaderComponent } from '../../../../shared/components/centya-loader/centya-loader.component';
 
 type ActivityItem =
   | {
@@ -35,6 +36,7 @@ type ActivityItem =
     IonItem,
     IonSelect,
     IonSelectOption,
+    CentyaLoaderComponent,
   ],
 })
 export class MovementsComponent {

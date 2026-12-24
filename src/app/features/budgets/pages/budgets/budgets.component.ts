@@ -11,14 +11,9 @@ import {
   IonSelectOption,
 } from '@ionic/angular';
 import { HouseholdService } from '../../../../core/services/household.service';
-import {
-  MovementCatalogsResponse,
-  MovementService,
-} from '../../../../core/services/movement.service';
-import {
-  Budget,
-  BudgetService,
-} from '../../../../core/services/budget.service';
+import { MovementCatalogsResponse, MovementService, } from '../../../../core/services/movement.service';
+import { Budget, BudgetService, } from '../../../../core/services/budget.service';
+import { CentyaLoaderComponent } from '../../../../shared/components/centya-loader/centya-loader.component';
 
 @Component({
   selector: 'app-budgets',
@@ -32,6 +27,7 @@ import {
     IonLabel,
     IonSelect,
     IonSelectOption,
+    CentyaLoaderComponent,
   ],
 })
 export class BudgetsComponent {

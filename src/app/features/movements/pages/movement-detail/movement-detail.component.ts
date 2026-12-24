@@ -5,6 +5,7 @@ import { IonContent } from '@ionic/angular';
 import { HouseholdService } from '../../../../core/services/household.service';
 import { Movement, MovementService } from '../../../../core/services/movement.service';
 import { MonthlyIncomeEntry, MonthlyIncomeService } from '../../../../core/services/monthly-income.service';
+import { CentyaLoaderComponent } from '../../../../shared/components/centya-loader/centya-loader.component';
 
 type DetailItem =
   | {
@@ -20,7 +21,7 @@ type DetailItem =
   selector: 'app-movement-detail',
   templateUrl: './movement-detail.component.html',
   styleUrls: ['./movement-detail.component.scss'],
-  imports: [IonContent],
+  imports: [IonContent, CentyaLoaderComponent],
 })
 export class MovementDetailComponent {
   private readonly route = inject(ActivatedRoute);

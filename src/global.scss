@@ -71,3 +71,26 @@ ion-select {
     font-size: 16px;
   }
 }
+
+/* Distribución de pantallas durante la carga */
+ion-content .centya-loading-page[class] {
+  display: flex;
+  min-height: 100%;
+  box-sizing: border-box;
+  flex-direction: column;
+  padding-bottom: 24px;
+}
+
+.centya-loading-state {
+  display: grid;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+  place-items: center;
+  padding: 24px 0;
+}
+
+.centya-loading-inline {
+  padding: 24px 0;
+}

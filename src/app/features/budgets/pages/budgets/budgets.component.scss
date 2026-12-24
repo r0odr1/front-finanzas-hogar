@@ -392,15 +392,6 @@ ion-content {
   font-size: 36px;
 }
 
-.loader {
-  width: 38px;
-  height: 38px;
-  border: 4px solid #e3e7ef;
-  border-top-color: #526ee8;
-  border-radius: 50%;
-  animation: spin 700ms linear infinite;
-}
-
 @keyframes spin {
   to {
     transform: rotate(360deg);

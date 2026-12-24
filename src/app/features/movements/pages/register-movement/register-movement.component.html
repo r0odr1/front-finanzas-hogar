@@ -1,5 +1,5 @@
 <ion-content>
-  <div class="register-page">
+  <div class="register-page" [class.centya-loading-page]="loading()">
     <header class="page-header">
       @if (editing) {
         <button class="back-button" type="button" (click)="goBack()">
@@ -21,10 +21,11 @@
     </header>
 
     @if (loading()) {
-      <div class="state-container">
-        <div class="loader"></div>
-        <h2>Cargando datos</h2>
-        <p>Estamos preparando la información del movimiento.</p>
+      <div class="centya-loading-state">
+        <app-centya-loader
+          title="Preparando registro"
+          description="Estamos cargando las cuentas y categorías."
+        />
       </div>
     }
 

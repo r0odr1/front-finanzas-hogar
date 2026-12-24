@@ -1,0 +1,187 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.centya-loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.loader-animation {
+  display: block;
+  width: 125px;
+  height: 125px;
+  overflow: visible;
+}
+
+/* Alcancía */
+
+.pig-body {
+  fill: #f3a3b8;
+}
+
+.pig-accent {
+  fill: #dd7d99;
+}
+
+.pig-snout {
+  fill: #fbc1d0;
+}
+
+.pig-tail {
+  fill: none;
+  stroke: #dd7d99;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.pig-detail,
+.pig-brand {
+  fill: #8d3e59;
+}
+
+.pig-slot {
+  fill: none;
+  stroke: #8d3e59;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+
+.pig-shadow {
+  fill: var(--app-text-muted);
+  opacity: 0.12;
+}
+
+/* Animaciones principales */
+
+.coin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: coin-drop 1.8s ease-in-out infinite;
+}
+
+.piggy {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: pig-bounce 1.8s ease-in-out infinite;
+}
+
+/* Mensajes */
+
+.loader-content {
+  margin-top: 6px;
+
+  h2 {
+    margin: 0 0 6px;
+    color: var(--app-title);
+    font-size: 19px;
+    font-weight: 750;
+  }
+
+  p {
+    max-width: 280px;
+    margin: 0;
+    color: var(--app-text-muted);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+}
+
+/* Puntos animados */
+
+.loading-dots {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 16px;
+
+  span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--app-primary);
+    animation: dot-pulse 1.4s ease-in-out infinite;
+
+    &:nth-child(2) {
+      animation-delay: 150ms;
+    }
+
+    &:nth-child(3) {
+      animation-delay: 300ms;
+    }
+  }
+}
+
+/* Caída de la moneda */
+
+@keyframes coin-drop {
+  0% {
+    transform: translateY(-12px) scale(0.9);
+    opacity: 0;
+  }
+
+  15%,
+  30% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+
+  48% {
+    transform: translateY(31px) scale(0.85);
+    opacity: 1;
+  }
+
+  55%,
+  100% {
+    transform: translateY(42px) scale(0.7);
+    opacity: 0;
+  }
+}
+
+/* Reacción de la alcancía */
+
+@keyframes pig-bounce {
+  0%,
+  44%,
+  75%,
+  100% {
+    transform: scale(1);
+  }
+
+  52% {
+    transform: scale(1.06, 0.94);
+  }
+
+  62% {
+    transform: scale(0.98, 1.04);
+  }
+}
+
+@keyframes dot-pulse {
+  0%,
+  60%,
+  100% {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+
+  30% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+/* Accesibilidad */
+
+@media (prefers-reduced-motion: reduce) {
+  .coin,
+  .piggy,
+  .loading-dots span {
+    animation: none;
+    transform: none;
+  }
+}
