@@ -7,6 +7,7 @@ import {
   ellipsisHorizontalOutline,
   homeOutline,
   swapHorizontalOutline,
+  chevronDown,
 } from 'ionicons/icons';
 
 @Component({
@@ -25,6 +26,7 @@ export class TabsPage {
       addCircleOutline,
       barChartOutline,
       ellipsisHorizontalOutline,
+      chevronDown,
     });
   }
 }

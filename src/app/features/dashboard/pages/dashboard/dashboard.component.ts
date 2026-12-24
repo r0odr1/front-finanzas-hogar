@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { IonContent } from '@ionic/angular';
 import { DashboardService, MonthlySummary } from '../../../../core/services/dashboard.service';
 import { HouseholdService } from '../../../../core/services/household.service';
@@ -9,7 +9,7 @@ import { HouseholdService } from '../../../../core/services/household.service';
   styleUrls: ['./dashboard.component.scss'],
   imports: [IonContent],
 })
-export class DashboardComponent implements OnInit {
+export class DashboardComponent {
   private readonly householdService = inject(HouseholdService);
   private readonly dashboardService = inject(DashboardService);
 
@@ -18,10 +18,10 @@ export class DashboardComponent implements OnInit {
   error = signal('');
   noHousehold = signal(false);
 
-  ngOnInit(): void {
+  ionViewWillEnter(): void {
     this.loadDashboard();
   }
-
+  
   loadDashboard(): void {
     this.loading.set(true);
     this.error.set('');

@@ -135,14 +135,6 @@ ion-content {
     max-width: 100%;
     color: var(--app-text);
     font-size: 14px;
-
-    &::part(container) {
-      width: 100%;
-    }
-
-    &::part(icon) {
-      margin-left: auto;
-    }
   }
 }
 

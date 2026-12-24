@@ -35,3 +35,28 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.class.css';
+
+/* Selectores de Centya */
+ion-select {
+  width: 100%;
+  max-width: 100%;
+
+  &::part(wrapper),
+  &::part(control) {
+    width: 100%;
+  }
+
+  &::part(container) {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+  }
+
+  &::part(icon) {
+    flex-shrink: 0;
+    margin-inline-start: auto;
+    color: var(--app-text-muted);
+    opacity: 1;
+    font-size: 16px;
+  }
+}
