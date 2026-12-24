@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { IonContent, IonInput, IonItem } from '@ionic/angular';
 import { AuthService } from '../../../../core/services/auth.service';
+import { APP_VERSION } from '../../../../core/config/app-version';
 
 @Component({
   selector: 'app-login',
@@ -14,6 +15,7 @@ import { AuthService } from '../../../../core/services/auth.service';
 export class LoginComponent {
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
+  readonly appVersion = APP_VERSION;
 
   email = '';
   password = '';

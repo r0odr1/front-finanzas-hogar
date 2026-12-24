@@ -231,3 +231,32 @@ ion-content {
 html.ion-palette-dark .appearance-icon {
   background: #252f43;
 }
+
+.app-information {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 24px 0 8px;
+  border-top: 1px solid var(--app-border);
+  text-align: center;
+}
+
+.app-brand {
+  color: var(--app-title);
+  font-size: 21px;
+  font-weight: 750;
+  letter-spacing: -0.8px;
+}
+
+.app-slogan {
+  margin: 0;
+  color: var(--app-text-muted);
+  font-size: 12px;
+}
+
+.app-version {
+  margin-top: 3px;
+  color: var(--app-text-muted);
+  font-size: 11px;
+}

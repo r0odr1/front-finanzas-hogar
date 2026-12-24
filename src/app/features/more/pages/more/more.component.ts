@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { IonContent, IonToggle } from '@ionic/angular';
 import { AuthService } from '../../../../core/services/auth.service';
 import { ThemeService } from '../../../../core/services/theme.service';
+import { APP_VERSION } from '../../../../core/config/app-version';
 
 @Component({
   selector: 'app-more',
@@ -14,6 +15,7 @@ export class MoreComponent {
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
   readonly themeService = inject(ThemeService);
+  readonly appVersion = APP_VERSION;
 
   logout(): void {
     this.authService.logout();

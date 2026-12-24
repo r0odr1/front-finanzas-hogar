@@ -68,3 +68,6 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# Versión generada durante la compilación
+/src/app/core/config/app-version.ts

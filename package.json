@@ -1,12 +1,17 @@
 {
   "name": "finanzas-hogar",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "author": "Ionic Framework",
   "homepage": "https://ionicframework.com/",
   "scripts": {
     "ng": "ng",
+    "version:generate": "node scripts/generate-version.cjs",
+    "postinstall": "npm run version:generate",
+    "prestart": "npm run version:generate",
     "start": "ng serve",
+    "prebuild": "npm run version:generate",
     "build": "ng build",
+    "prewatch": "npm run version:generate",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "lint": "ng lint"
