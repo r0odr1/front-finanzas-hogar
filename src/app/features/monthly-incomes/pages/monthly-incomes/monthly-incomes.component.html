@@ -17,7 +17,7 @@
 
       <ion-select
         [(ngModel)]="selectedMonth"
-        (ionChange)="loadMonthlyIncomes()">
+        (ionChange)="onMonthChange()">
         @for (month of months; track month.value) {
           <ion-select-option [value]="month.value">
             {{ month.name }}
@@ -29,7 +29,7 @@
     <ion-item>
       <ion-label position="stacked">Cuenta</ion-label>
 
-      <ion-select [(ngModel)]="accountId">
+      <ion-select [(ngModel)]="accountId" [disabled]="editing">
         @for (account of catalogs()!.accounts; track account.id) {
           <ion-select-option [value]="account.id">
             {{ account.name }}
@@ -53,8 +53,24 @@
       class="ion-margin-top"
       [disabled]="saving()"
       (click)="save()">
-      {{ saving() ? 'Guardando...' : 'Guardar ingreso mensual' }}
+      @if (saving()) {
+        Guardando...
+      } @else {
+        {{ editing ? 'Guardar cambios' : 'Guardar ingreso mensual' }}
+      }
     </ion-button>
+
+    @if (editing) {
+      <ion-button
+        expand="block"
+        fill="outline"
+        class="ion-margin-top"
+        [disabled]="saving()"
+        (click)="cancelEdit()"
+      >
+        Cancelar edición
+      </ion-button>
+    }
 
   }
 
@@ -89,6 +105,14 @@
           Valor:
           {{ formatCurrency(income.amount) }}
         </p>
+
+        <ion-button
+          fill="outline"
+          size="small"
+          (click)="editIncome(income)"
+        >
+          Editar
+        </ion-button>
 
         <hr />
 

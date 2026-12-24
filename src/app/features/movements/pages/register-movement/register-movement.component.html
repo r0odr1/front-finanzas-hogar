@@ -86,7 +86,7 @@
             <ion-item lines="none" class="full-field">
               <ion-label position="stacked">Cuenta</ion-label>
 
-              <ion-select [(ngModel)]="accountId">
+              <ion-select mode="md" [(ngModel)]="accountId">
                 @for (account of catalogs()!.accounts; track account.id) {
                   <ion-select-option [value]="account.id">
                     {{ account.name }}
@@ -98,7 +98,7 @@
             <ion-item lines="none" class="full-field">
               <ion-label position="stacked">Categoría</ion-label>
 
-              <ion-select [(ngModel)]="categoryId">
+              <ion-select mode="md" [(ngModel)]="categoryId">
                 <ion-select-option value="">
                   Sin categoría
                 </ion-select-option>

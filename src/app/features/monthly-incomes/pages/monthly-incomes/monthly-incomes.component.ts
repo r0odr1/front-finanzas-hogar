@@ -50,6 +50,9 @@ export class MonthlyIncomesComponent {
 
   householdId = '';
 
+  editingIncomeId = '';
+  editing = false;
+
   readonly currentYear = new Date().getFullYear();
 
   readonly months = [
@@ -186,9 +189,17 @@ export class MonthlyIncomesComponent {
       })
       .subscribe({
         next: (response) => {
-          this.success.set(response.message);
+          this.success.set(
+            this.editing
+              ? 'Ingreso mensual actualizado correctamente.'
+              : response.message,
+          );
+
           this.saving.set(false);
           this.amount = null;
+          this.editingIncomeId = '';
+          this.editing = false;
+
           this.loadMonthlyIncomes();
         },
         error: (error) => {
@@ -200,6 +211,37 @@ export class MonthlyIncomesComponent {
           this.saving.set(false);
         },
       });
+  }
+
+  onMonthChange(): void {
+    this.editingIncomeId = '';
+    this.editing = false;
+    this.amount = null;
+
+    this.loadMonthlyIncomes();
+  }
+
+  editIncome(income: MonthlyIncome): void {
+    this.editingIncomeId = income.id;
+    this.editing = true;
+
+    this.memberId = income.member.id;
+    this.accountId = income.account.id;
+    this.amount = income.amount;
+
+    this.error.set('');
+    this.success.set('');
+  }
+
+  cancelEdit(): void {
+    this.editingIncomeId = '';
+    this.editing = false;
+    this.amount = null;
+
+    const catalogs = this.catalogs();
+
+    this.memberId = catalogs?.members[0]?.id ?? '';
+    this.accountId = catalogs?.accounts[0]?.id ?? '';
   }
 
   formatCurrency(value: number): string {
