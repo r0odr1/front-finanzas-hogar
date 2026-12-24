@@ -40,21 +40,32 @@
 ion-select {
   width: 100%;
   max-width: 100%;
+  min-width: 0;
 
-  &::part(wrapper),
-  &::part(control) {
+  &::part(wrapper) {
     width: 100%;
   }
 
-  &::part(container) {
-    flex: 1;
+  &::part(control) {
+    flex: 1 1 0;
     min-width: 0;
-    width: auto;
+  }
+
+  &::part(container) {
+    width: 100%;
+  }
+
+  &::part(end) {
+    flex: 0 0 auto;
+    margin-inline-start: 8px;
+  }
+
+  &::part(label) {
+    color: var(--app-text-muted);
+    font-weight: 600;
   }
 
   &::part(icon) {
-    flex-shrink: 0;
-    margin-inline-start: auto;
     color: var(--app-text-muted);
     opacity: 1;
     font-size: 16px;

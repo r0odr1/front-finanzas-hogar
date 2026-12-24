@@ -84,9 +84,12 @@
           <div class="fields-grid">
 
             <ion-item lines="none" class="full-field">
-              <ion-label position="stacked">Cuenta</ion-label>
-
-              <ion-select toggleIcon="chevron-down" [(ngModel)]="accountId">
+              <ion-select
+                label="Cuenta"
+                labelPlacement="stacked"
+                toggleIcon="chevron-down"
+                [(ngModel)]="accountId"
+              >
                 @for (account of catalogs()!.accounts; track account.id) {
                   <ion-select-option [value]="account.id">
                     {{ account.name }}
@@ -96,9 +99,12 @@
             </ion-item>
 
             <ion-item lines="none" class="full-field">
-              <ion-label position="stacked">Categoría</ion-label>
-
-              <ion-select toggleIcon="chevron-down" [(ngModel)]="categoryId">
+              <ion-select
+                label="Categoría"
+                labelPlacement="stacked"
+                toggleIcon="chevron-down"
+                [(ngModel)]="categoryId"
+              >
                 <ion-select-option value="">
                   Sin categoría
                 </ion-select-option>
